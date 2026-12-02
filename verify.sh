@@ -22,10 +22,10 @@ mkdir -p .lake/verification
 lake env lean Audit.lean | tee .lake/verification/axioms.txt
 python3 verification/check_axioms.py .lake/verification/axioms.txt
 if [[ "${1:-}" == --full-replay ]]; then
-  for src in ResetSpan/*.lean ResetSpan.lean; do
+  for src in ResetSpan/*.lean ResetSpan.lean Asymptotic.lean; do
     module=${src%.lean}
     lake env leanchecker -j1 "${module//\//.}"
   done
 else
-  lake env leanchecker -j1 --fresh ResetSpan.CenterBound
+  lake env leanchecker -j1 --fresh Asymptotic
 fi
