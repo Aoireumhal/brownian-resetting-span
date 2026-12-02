@@ -16,7 +16,7 @@
 D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m).
 ```
 
-其中 $`j_{1,1}`$ 是贝塞尔函数 $`J_1`$ 的首个正零点，$`\alpha_1`$ 是艾里函数 $`\operatorname{Ai}`$ 最大的负零点。特别地，$`D_m/m^2\to 1.08977196522\ldots`$。
+其中 $`j_{1,1}`$ 是贝塞尔函数 $`J_1`$ 的首个正零点，$`\alpha_1`$ 是艾里函数 $`\mathrm{Ai}`$ 最大的负零点。特别地，$`D_m/m^2\to 1.08977196522\ldots`$。
 
 首项极限定理从原物理模型的跨度下确界出发，用 mathlib 的 `Complex.besselJ 1` 表示贝塞尔零点。[首项极限定理](ResetSpan/SharpSpanLimit.lean)
 
@@ -31,7 +31,7 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 | 等概率抽取一个位置 | $`\frac1m\sum_i\delta_{y_i}`$ | $`\frac{2}{\pi}\sqrt{\frac{1-y}{y}}`$ |
 | 按实际重置概率抽取位置 | $`\sum_i p_i\delta_{y_i}`$ | $`\frac{\pi}{2}\sin\!\left(\frac{\pi y}{2}\right)`$ |
 
-两个极限在端点的质量都为零。等权抽样得到 $`\operatorname{Beta}(1/2,3/2)`$ 分布，越靠近原点，其密度越高。实际重置的极限密度随距离递增。Lean 定理对每个连续测试函数给出相应的积分极限。[两条分布的联合定理](ResetSpan/MinimizingDistributions.lean) · [英文附篇 PDF](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX 源文件](paper/asymptotics/brownian-span-asymptotics.tex)
+两个极限在端点的质量都为零。等权抽样得到参数为 $`(1/2,3/2)`$ 的 Beta 分布，越靠近原点，其密度越高。实际重置的极限密度随距离递增。Lean 定理对每个连续测试函数给出相应的积分极限。[两条分布的联合定理](ResetSpan/MinimizingDistributions.lean) · [英文附篇 PDF](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX 源文件](paper/asymptotics/brownian-span-asymptotics.tex)
 
 ## Lean 已核验的有限点数界
 
@@ -70,6 +70,8 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 ## 发布与验证记录
 
 CI 构建有限点数的跨度界、两项渐近展开和布局的两个极限分布，并逐项核查公理依赖。[公理审计清单](Audit.lean)本地可运行 `./verify.sh --ci` 复现。 [查看自动验证记录](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
+
+GitHub Actions 在提交 `6c8fb7b` 上重建了两个极限分布，全部 96 项声明通过公理审计。[本次构建与审计日志](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/46991625003/job/143859935220)
 
 2026 年 12 月 2 日，GitHub Actions 在提交 `30eabb4` 上重新构建了原模型的两项展开，全部 81 项声明通过公理审计。[本次成功的验证日志](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/46979812253/job/143817545401)
 
