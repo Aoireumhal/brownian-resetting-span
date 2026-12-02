@@ -1,4 +1,4 @@
-import ResetSpan.CenterBound
+import ResetSpan
 
 /-!
 # Leading lower coefficient for the resetting span

@@ -10,15 +10,19 @@
 
 ## 尖锐渐近式
 
-对于同一个一维模型，分析附篇证明
+对这个一维模型，Lean 已证明
 
 ```math
 D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m).
 ```
 
-其中 $`j_{1,1}`$ 是贝塞尔函数 $`J_1`$ 的首个正零点，$`\alpha_1`$ 是艾里函数 $`\operatorname{Ai}`$ 最大的负零点。特别地，$`D_m/m^2\to 1.08977196522\ldots`$。附篇还确定了趋近最小跨度的布局在取极限时的接触重数，以及位置和重置概率的极限分布。
+其中 $`j_{1,1}`$ 是贝塞尔函数 $`J_1`$ 的首个正零点，$`\alpha_1`$ 是艾里函数 $`\operatorname{Ai}`$ 最大的负零点。特别地，$`D_m/m^2\to 1.08977196522\ldots`$。
 
-尖锐系数和布局极限由分析方法证明。Lean 核验覆盖下节列出的结论。[英文附篇 PDF](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX 源文件](paper/asymptotics/brownian-span-asymptotics.tex)
+首项极限定理从原物理模型的跨度下确界出发，用 mathlib 的 `Complex.besselJ 1` 表示贝塞尔零点。[首项极限定理](ResetSpan/SharpSpanLimit.lean)
+
+在 Airy 系数和余项界的形式化证明中，Lean 通过方程 $`y''=ty`$ 的唯一解刻画 Airy 零点，该解满足 $`y(0)=1`$，且 $`y`$ 与 $`y'`$ 在正无穷处都趋于零。[物理跨度的 Airy 展开](ResetSpan/AiryPhysicalSpan.lean) · [Airy 解及其零点](ResetSpan/HardEdgeAiry.lean)
+
+分析附篇还确定了极限布局的接触重数，并证明了位置和重置概率的极限分布。[英文附篇 PDF](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX 源文件](paper/asymptotics/brownian-span-asymptotics.tex)
 
 ## Lean 已核验的有限点数界
 
@@ -42,6 +46,8 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 
 | 声明 | 证明内容 |
 | --- | --- |
+| [`ResetSpan.normalized_span_tendsto_mathlib`](ResetSpan/SharpSpanLimit.lean) | 原模型的最小跨度除以 $`m^2`$ 的精确极限 |
+| [`ResetSpan.minimalSpan_airy_asymptotic`](ResetSpan/AiryPhysicalSpan.lean) | 原模型跨度的两项展开及 $`O(m\log m)`$ 余项 |
 | [`ResetSpan.center_span_bounds`](ResetSpan/CenterBound.lean) | 有限点数的显式双边界 |
 | [`ResetSpan.strengthened_span_bounds`](ResetSpan/Main.lean) | 前一版显式双边界 |
 | [`ResetSpan.quadratic_growth`](ResetSpan/Main.lean) | 二次增长阶和充分大时的可行性 |
@@ -54,7 +60,7 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 
 ## 发布与验证记录
 
-CI 构建跨度界及其渐近推论，并审计 62 项声明。本地可运行 `./verify.sh --ci` 复现。 [查看自动验证记录](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
+CI 构建有限点数的跨度界和两项渐近展开，并逐项检查[公理审计清单](Audit.lean)。本地可运行 `./verify.sh --ci` 复现。 [查看自动验证记录](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
 
 本项目以 GitHub 研究稿发布。仓库未列出本稿的 arXiv 编号或独立同行评审报告。以下提交可用于追溯公开版本。首次公开前的逐步推导仅在有同期记录时才能还原。
 

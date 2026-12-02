@@ -10,15 +10,19 @@ A Brownian searcher starts and resets at one of $`m`$ distinct positive sites, d
 
 ## Sharp asymptotic
 
-For the same one-dimensional model, the analytical supplement proves
+For this one-dimensional model, Lean proves
 
 ```math
 D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m).
 ```
 
-Here $`j_{1,1}`$ is the first positive zero of the Bessel function $`J_1`$, and $`\alpha_1`$ is the largest negative zero of the Airy function $`\operatorname{Ai}`$. In particular, $`D_m/m^2\to 1.08977196522\ldots`$. The supplement also determines the limiting contact multiplicities and the distributions of sites and resetting probabilities in limits of minimizing sequences.
+Here $`j_{1,1}`$ is the first positive zero of the Bessel function $`J_1`$, and $`\alpha_1`$ is the largest negative zero of the Airy function $`\operatorname{Ai}`$. In particular, $`D_m/m^2\to 1.08977196522\ldots`$.
 
-The sharp coefficients and layout limits are proved analytically. The Lean-verified results are listed below. [English supplement (PDF)](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX source](paper/asymptotics/brownian-span-asymptotics.tex)
+The leading-limit theorem starts from the model's physical infimum and identifies the Bessel zero using mathlib's `Complex.besselJ 1`. [Leading-limit theorem](ResetSpan/SharpSpanLimit.lean)
+
+For the Airy coefficient and the remainder estimate, Lean characterizes the Airy zero using the unique solution of $`y''=ty`$ with $`y(0)=1`$ and both $`y`$ and $`y'`$ tending to zero at positive infinity. [Physical Airy expansion](ResetSpan/AiryPhysicalSpan.lean) · [Airy solution and zero](ResetSpan/HardEdgeAiry.lean)
+
+The analytical supplement also gives the limiting contact multiplicities and proves the limiting distributions of sites and resetting probabilities. [English supplement (PDF)](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX source](paper/asymptotics/brownian-span-asymptotics.tex)
 
 ## Lean-verified finite-span bounds
 
@@ -42,6 +46,8 @@ The script uses the pinned Lean and mathlib revisions, builds from source, check
 
 | Declaration | What it proves |
 | --- | --- |
+| [`ResetSpan.normalized_span_tendsto_mathlib`](ResetSpan/SharpSpanLimit.lean) | The exact limit of the physical span divided by $`m^2`$ |
+| [`ResetSpan.minimalSpan_airy_asymptotic`](ResetSpan/AiryPhysicalSpan.lean) | The physical two-term expansion with an $`O(m\log m)`$ remainder |
 | [`ResetSpan.center_span_bounds`](ResetSpan/CenterBound.lean) | The explicit finite-span bounds |
 | [`ResetSpan.strengthened_span_bounds`](ResetSpan/Main.lean) | The previous two-sided bound |
 | [`ResetSpan.quadratic_growth`](ResetSpan/Main.lean) | The asymptotic growth order and eventual feasibility |
@@ -54,7 +60,7 @@ For any positive tolerance $`\varepsilon`$, the normalized span is at least $`(1
 
 ## Publication and verification history
 
-CI builds the span bounds and their asymptotic corollaries, then audits 62 declarations. Run `./verify.sh --ci` to reproduce the hosted job. [GitHub Actions runs](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
+CI builds the finite-span bounds and the two-term expansion, then checks the public declarations listed in [the axiom audit](Audit.lean). Run `./verify.sh --ci` to reproduce the hosted job. [GitHub Actions runs](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
 
 The manuscript is public on GitHub. This repository lists no arXiv identifier or independent peer-review report for this manuscript. The commits below document public revisions. The first public snapshot sets the limit of what Git history can establish about earlier work.
 
