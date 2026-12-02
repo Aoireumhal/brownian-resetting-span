@@ -31,4 +31,6 @@ $$
 
 公理审计列出三项 Lean 标准公理 `propext`、`Classical.choice` 和 `Quot.sound`。$D_m/m^2$ 是否收敛、若收敛其极限值，以及接近最小跨度的布局结构，仍有待确定。
 
+给定任意正误差 $\varepsilon$，当 $m\ge2$ 且 $m\ge2/\varepsilon^2$ 时，归一化跨度至少为 $(1-\varepsilon)/(3\log 16)$。同一文件还证明了下极限界。构建后运行 `lake env lean Asymptotic.lean`。[有效阈值与下极限](Asymptotic.lean)
+
 本项目使用 AI 辅助推导和写作。复验记录列出机器检查的范围，本仓库发布研究稿。
