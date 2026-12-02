@@ -6,7 +6,23 @@
 
 [English](README.md) · [阅读证明](paper/proof.zh-CN.md)
 
-布朗粒子的初始位置和每次重置的位置，都从同一份分布的 $`m`$ 个不同正位置中抽取。若要求恰好出现 $`m`$ 个不同的全局最优重置速率，最远位置与最近位置之比的下确界 $`D_m`$ 对每个 $`m\ge2`$ 满足
+布朗粒子的初始位置和每次重置的位置，都从同一份分布的 $`m`$ 个不同正位置中抽取。令 $`D_m`$ 为能产生 $`m`$ 个不同全局最优重置速率的布局中，最远位置与最近位置之比的下确界。
+
+## 尖锐渐近式
+
+对于同一个一维模型，分析附篇证明
+
+```math
+D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m).
+```
+
+其中 $`j_{1,1}`$ 是贝塞尔函数 $`J_1`$ 的首个正零点，$`\alpha_1`$ 是艾里函数 $`\operatorname{Ai}`$ 最大的负零点。特别地，$`D_m/m^2\to 1.08977196522\ldots`$。附篇还确定了趋近最小跨度的布局在取极限时的接触重数，以及位置和重置概率的极限分布。
+
+尖锐系数和布局极限由分析方法证明。Lean 核验覆盖下节列出的结论。[英文附篇 PDF](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX 源文件](paper/asymptotics/brownian-span-asymptotics.tex)
+
+## Lean 已核验的有限点数界
+
+对每个 $`m\ge2`$，跨度满足
 
 ```math
 \frac{m(m+1)-m\sqrt{m+1}}{3\log10}\le D_m\le200000(m-1)^2.
@@ -26,13 +42,13 @@
 
 | 声明 | 证明内容 |
 | --- | --- |
-| [`ResetSpan.center_span_bounds`](ResetSpan/CenterBound.lean) | 上面的显式双边界 |
+| [`ResetSpan.center_span_bounds`](ResetSpan/CenterBound.lean) | 有限点数的显式双边界 |
 | [`ResetSpan.strengthened_span_bounds`](ResetSpan/Main.lean) | 前一版显式双边界 |
 | [`ResetSpan.quadratic_growth`](ResetSpan/Main.lean) | 二次增长阶和充分大时的可行性 |
 | [`ResetSpan.quadratic_construction`](ResetSpan/Main.lean) | 对每个 $`m\ge2`$ 的可行构造 |
 | [`ResetSpan.no_excess_rates`](ResetSpan/Target.lean) | 不同全局最优速率个数的上界 |
 
-公理审计列出三项 Lean 标准公理 `propext`、`Classical.choice` 和 `Quot.sound`。$`D_m/m^2`$ 是否收敛、若收敛其极限值，以及接近最小跨度的布局结构，仍有待确定。
+公理审计列出三项 Lean 标准公理 `propext`、`Classical.choice` 和 `Quot.sound`。
 
 给定任意正误差 $`\varepsilon`$，当 $`m\ge2`$ 且 $`m\ge2/\varepsilon^2`$ 时，归一化跨度至少为 $`(1-\varepsilon)/(3\log 10)`$。同一文件还证明 $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$。默认复验命令会编译这三条渐近推论并审计其公理。[有效阈值与下极限](Asymptotic.lean)
 

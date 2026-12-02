@@ -6,7 +6,23 @@
 
 [简体中文](README.zh-CN.md) · [Read the proof](paper/proof.en.md)
 
-A Brownian searcher starts and resets at one of $`m`$ distinct positive sites, drawn each time from the same distribution. The least possible ratio $`D_m`$ of the farthest to the nearest site that permits $`m`$ distinct global optimal reset rates satisfies, for every $`m\ge2`$,
+A Brownian searcher starts and resets at one of $`m`$ distinct positive sites, drawn each time from the same distribution. Let $`D_m`$ be the infimum of the farthest-to-nearest site ratio among layouts with $`m`$ distinct global optimal reset rates.
+
+## Sharp asymptotic
+
+For the same one-dimensional model, the analytical supplement proves
+
+```math
+D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m).
+```
+
+Here $`j_{1,1}`$ is the first positive zero of the Bessel function $`J_1`$, and $`\alpha_1`$ is the largest negative zero of the Airy function $`\operatorname{Ai}`$. In particular, $`D_m/m^2\to 1.08977196522\ldots`$. The supplement also determines the limiting contact multiplicities and the distributions of sites and resetting probabilities in limits of minimizing sequences.
+
+The sharp coefficients and layout limits are proved analytically. The Lean-verified results are listed below. [English supplement (PDF)](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX source](paper/asymptotics/brownian-span-asymptotics.tex)
+
+## Lean-verified finite-span bounds
+
+For every $`m\ge2`$, the span satisfies
 
 ```math
 \frac{m(m+1)-m\sqrt{m+1}}{3\log10}\le D_m\le200000(m-1)^2.
@@ -26,13 +42,13 @@ The script uses the pinned Lean and mathlib revisions, builds from source, check
 
 | Declaration | What it proves |
 | --- | --- |
-| [`ResetSpan.center_span_bounds`](ResetSpan/CenterBound.lean) | The displayed two-sided bound |
+| [`ResetSpan.center_span_bounds`](ResetSpan/CenterBound.lean) | The explicit finite-span bounds |
 | [`ResetSpan.strengthened_span_bounds`](ResetSpan/Main.lean) | The previous two-sided bound |
 | [`ResetSpan.quadratic_growth`](ResetSpan/Main.lean) | The asymptotic growth order and eventual feasibility |
 | [`ResetSpan.quadratic_construction`](ResetSpan/Main.lean) | A feasible construction for every $`m\ge2`$ |
 | [`ResetSpan.no_excess_rates`](ResetSpan/Target.lean) | The upper bound on the number of distinct global minimizers |
 
-The three standard Lean axioms in the audit are `propext`, `Classical.choice` and `Quot.sound`. The limit of $`D_m/m^2`$, its value if it exists, and the structure of near-minimal layouts remain open.
+The three standard Lean axioms in the audit are `propext`, `Classical.choice` and `Quot.sound`.
 
 For any positive tolerance $`\varepsilon`$, the normalized span is at least $`(1-\varepsilon)/(3\log 10)`$ whenever $`m\ge2`$ and $`m\ge2/\varepsilon^2`$. The same result gives $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$. The default verifier builds all three asymptotic results and audits their axioms. [Effective threshold and limit inferior](Asymptotic.lean)
 
