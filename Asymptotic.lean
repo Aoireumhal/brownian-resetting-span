@@ -6,7 +6,7 @@ import ResetSpan.CenterBound
 For any positive relative tolerance ε, the ratio D_m / m² is at least
 (1 - ε) / (3 log 10) as soon as m ≥ 2 and m ≥ 2 / ε².
 The threshold makes the asymptotic lower estimate effective.
-Run `lake build` and then `lake env lean Asymptotic.lean`.
+The default project build and audit include these three results.
 -/
 
 namespace ResetSpan
@@ -55,7 +55,4 @@ theorem normalized_span_liminf :
   have h := normalized_span_eventually_lower _ pos
   simpa only [sub_sub_cancel, mul_div_cancel_right₀ _ den.ne'] using h
 
-#print axioms normalized_span_liminf
-#print axioms normalized_span_lower_of_threshold
-#print axioms normalized_span_eventually_lower
 end ResetSpan
