@@ -17,7 +17,7 @@ F(q)=\sum_{i=1}^m p_i e^{-a_iq},\qquad T(q)=\frac{1-F(q)}{q^2F(q)}.
 **定理。** 对每个整数 $`m\ge2`$，
 
 ```math
-\frac{m(m+1)-m\sqrt{m+1}}{3\log16}\le D_m\le200000(m-1)^2.
+\frac{m(m+1)-m\sqrt{m+1}}{3\log10}\le D_m\le200000(m-1)^2.
 ```
 
 因此 $`D_m=\Theta(m^2)`$。每个这样的 $`m`$ 都有可行布局。另一方面，任何具有 $`m`$ 个位置的布局至多有 $`m`$ 个不同的全局最优正速率。
@@ -49,15 +49,15 @@ B\sum_{k=1}^m q_k\ge m(m+1)-m\sqrt{m+1}.
 |F(S(1+w))|\le F(Sv)\le(1+CS^2v^2)^{-1}.
 ```
 
-当 $`v>0`$，$`|U(w)|`$ 至多为 $`s+s(1+CS^2s)/(1+CS^2v^2)\le8`$，因为第二项是 $`s`$ 与 $`s^2/v^2`$ 的加权平均。$`v=0`$ 时，$`U=0`$。在圆心，$`F(S)\le e^{-3}F(S/2)`$ 给出 $`U(0)\ge1-4e^{-3}>1/2`$。
+当 $`v>0`$，$`|U(w)|`$ 至多为 $`s+s(1+CS^2s)/(1+CS^2v^2)\le8`$，因为第二项是 $`s`$ 与 $`s^2/v^2`$ 的加权平均。$`v=0`$ 时，$`U=0`$。在圆心，$`F(S)\le e^{-3}F(S/2)`$ 给出 $`U(0)\ge1-4e^{-3}>4/5`$。 对最后一步，$`e>2.7182818283>2.718`$ 给出 $`e^3>(2718/1000)^3=20.079290232>20`$。首条严格不等式采用 mathlib 的 `Real.exp_one_gt_d9`，其余有理数比较为精确计算。
 
 依次除去每个零点 $`q_i/S-1`$ 所对应的两份 Blaschke 因子，所得函数仍解析。边界上每个因子的模为 1，最大模原理给出
 
 ```math
-\frac12\le8\prod_{i=1}^m(1-q_i/S)^2\le8\exp\left(-2\sum_{i=1}^m q_i/S\right).
+\frac45\le8\prod_{i=1}^m(1-q_i/S)^2\le8\exp\left(-2\sum_{i=1}^m q_i/S\right).
 ```
 
-于是 $`a\sum_i q_i\le3\log16`$。与前面的下界相除，再对布局取下确界即得结论。见 [SharpPrefix.lean](../ResetSpan/SharpPrefix.lean)、[DoubleBlaschke.lean](../ResetSpan/DoubleBlaschke.lean) 和 [DoubleContact.lean](../ResetSpan/DoubleContact.lean)。
+于是 $`a\sum_i q_i\le3\log10`$。与前面的下界相除，再对布局取下确界即得结论。上一版以 $`|U(0)|\ge1/2`$ 得到分母 $`3\log16`$。见 [CenterBound.lean](../ResetSpan/CenterBound.lean)、 [SharpPrefix.lean](../ResetSpan/SharpPrefix.lean)、[DoubleBlaschke.lean](../ResetSpan/DoubleBlaschke.lean) 和 [DoubleContact.lean](../ResetSpan/DoubleContact.lean)。
 
 ## 3. 在二次跨度内实现全部最优速率
 
@@ -112,6 +112,8 @@ y_j=\frac{\mathcal L(yQ_j^2)}{\mathcal L(Q_j^2)}\ge1/k.
 
 ## 形式化入口与开放问题
 
-在项目根目录运行 `./verify.sh` 可重新构建、审计公理并重放核心模块。矩估计和求积见 [PositiveMoment.lean](../ResetSpan/PositiveMoment.lean) 与 [GaussPack.lean](../ResetSpan/GaussPack.lean)，光滑匹配和参数选取见 [Newton.lean](../ResetSpan/Newton.lean) 与 [GlobalSelection.lean](../ResetSpan/GlobalSelection.lean)。加强双边界、构造和增长阶分别为 [Main.lean](../ResetSpan/Main.lean) 中的 `ResetSpan.strengthened_span_bounds`、`ResetSpan.quadratic_construction` 和 `ResetSpan.quadratic_growth`。这些主声明的公理依赖为 `propext`、`Classical.choice` 和 `Quot.sound`。
+在项目根目录运行 `./verify.sh` 可重新构建、审计公理并重放核心模块。矩估计和求积见 [PositiveMoment.lean](../ResetSpan/PositiveMoment.lean) 与 [GaussPack.lean](../ResetSpan/GaussPack.lean)，光滑匹配和参数选取见 [Newton.lean](../ResetSpan/Newton.lean) 与 [GlobalSelection.lean](../ResetSpan/GlobalSelection.lean)。当前下界和双边界见 [CenterBound.lean](../ResetSpan/CenterBound.lean) 的 `ResetSpan.minimalSpan_center_lower` 和 `ResetSpan.center_span_bounds`。[Main.lean](../ResetSpan/Main.lean) 保留分母为 $`3\log16`$ 的旧结论，以及原构造和增长阶定理。这些主声明的公理依赖为 `propext`、`Classical.choice` 和 `Quot.sound`。
+
+任取 $`\varepsilon>0`$，当 $`m\ge2,\ m\ge2/\varepsilon^2`$ 时，有 $`D_m/m^2\ge(1-\varepsilon)/(3\log10)`$。特别地，下极限至少为 $`1/(3\log10)`$。[Asymptotic.lean](../Asymptotic.lean)
 
 $`D_m/m^2`$ 是否收敛？可能的极限值是多少？接近最小跨度的布局与权重具有怎样的结构？这些问题仍然开放。
