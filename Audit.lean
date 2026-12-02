@@ -1,4 +1,5 @@
 import ResetSpan
+import Asymptotic
 #print axioms ResetSpan.span_of_minimizers
 #print axioms ResetSpan.no_excess_minimizers
 #print axioms ResetSpan.stationary_location
@@ -58,3 +59,6 @@ import ResetSpan
 #print axioms ResetSpan.strengthened_span_bounds
 #print axioms ResetSpan.minimalSpan_center_lower
 #print axioms ResetSpan.center_span_bounds
+#print axioms ResetSpan.normalized_span_lower_of_threshold
+#print axioms ResetSpan.normalized_span_eventually_lower
+#print axioms ResetSpan.normalized_span_liminf
