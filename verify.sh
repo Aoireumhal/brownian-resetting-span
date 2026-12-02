@@ -27,5 +27,5 @@ if [[ "${1:-}" == --full-replay ]]; then
     lake env leanchecker -j1 "${module//\//.}"
   done
 else
-  lake env leanchecker -j1 --fresh ResetSpan.Main
+  lake env leanchecker -j1 --fresh ResetSpan.CenterBound
 fi
