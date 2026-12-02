@@ -62,6 +62,8 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 
 CI 构建有限点数的跨度界和两项渐近展开，并逐项检查[公理审计清单](Audit.lean)。本地可运行 `./verify.sh --ci` 复现。 [查看自动验证记录](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
 
+2026 年 12 月 2 日，GitHub Actions 在提交 `30eabb4` 上重新构建了原模型的两项展开，全部 81 项声明通过公理审计。[本次成功的验证日志](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/46979812253/job/143817545401)
+
 本项目以 GitHub 研究稿发布。仓库未列出本稿的 arXiv 编号或独立同行评审报告。以下提交可用于追溯公开版本。首次公开前的逐步推导仅在有同期记录时才能还原。
 
 - [首次公开证明与双语稿](https://github.com/Aoireumhal/brownian-resetting-span/commit/dcde612e3a07d802c21f548af5a35397951cdc4d)

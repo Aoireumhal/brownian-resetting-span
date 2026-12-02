@@ -62,6 +62,8 @@ For any positive tolerance $`\varepsilon`$, the normalized span is at least $`(1
 
 CI builds the finite-span bounds and the two-term expansion, then checks the public declarations listed in [the axiom audit](Audit.lean). Run `./verify.sh --ci` to reproduce the hosted job. [GitHub Actions runs](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
 
+On 2 December 2026, GitHub Actions rebuilt the physical two-term expansion at commit `30eabb4` and passed the audit of all 81 declarations. [Successful verification log](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/46979812253/job/143817545401)
+
 The manuscript is public on GitHub. This repository lists no arXiv identifier or independent peer-review report for this manuscript. The commits below document public revisions. The first public snapshot sets the limit of what Git history can establish about earlier work.
 
 - [First public proof and bilingual manuscript](https://github.com/Aoireumhal/brownian-resetting-span/commit/dcde612e3a07d802c21f548af5a35397951cdc4d)
