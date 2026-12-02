@@ -17,7 +17,7 @@ Let $`D_m`$ be the infimum of $`\max_i a_i/\min_i a_i`$ over distributions on ex
 **Theorem.** For every integer $`m\ge2`$,
 
 ```math
-\frac{m(m+1)-m\sqrt{m+1}}{3\log 16}\le D_m\le 200000(m-1)^2 .
+\frac{m(m+1)-m\sqrt{m+1}}{3\log 10}\le D_m\le 200000(m-1)^2 .
 ```
 
 In particular, $`D_m=\Theta(m^2)`$. Every $`m`$ in the theorem is feasible, and there are at most $`m`$ distinct positive optimal rates for any distribution on $`m`$ sites.
@@ -43,15 +43,15 @@ Rolle's theorem puts a zero of $`H^{(2k)}`$ in $`(0,q_k]`$. If $`Bq_k<2k-\sqrt{2
 B\sum_{k=1}^m q_k\ge m(m+1)-m\sqrt{m+1}.
 ```
 
-The stationary equation is $`q(-F'/F)=2(1-F)`$, whence $`q_i<2/a`$. Put $`S=6/a`$ and $`U(w)=(1+w)^2H(S(1+w))`$. For $`|w|\le1`$, let $`v=\Re(1+w)`$ and $`s=|1+w|^2`$. Then $`s\le2v`$, $`s\le4`$, and positivity of the probabilities gives $`|F(S(1+w))|\le F(Sv)\le (1+CS^2v^2)^{-1}`$. For $`v>0`$ this bounds $`|U(w)|`$ by $`s+s(1+CS^2s)/(1+CS^2v^2)\le8`$, since the second term is a weighted average of $`s`$ and $`s^2/v^2`$. At $`v=0`$ the function is zero. At the disk center, $`F(S)\le e^{-3}F(S/2)`$ gives $`U(0)\ge1-4e^{-3}>1/2`$.
+The stationary equation is $`q(-F'/F)=2(1-F)`$, whence $`q_i<2/a`$. Put $`S=6/a`$ and $`U(w)=(1+w)^2H(S(1+w))`$. For $`|w|\le1`$, let $`v=\Re(1+w)`$ and $`s=|1+w|^2`$. Then $`s\le2v`$, $`s\le4`$, and positivity of the probabilities gives $`|F(S(1+w))|\le F(Sv)\le (1+CS^2v^2)^{-1}`$. For $`v>0`$ this bounds $`|U(w)|`$ by $`s+s(1+CS^2s)/(1+CS^2v^2)\le8`$, since the second term is a weighted average of $`s`$ and $`s^2/v^2`$. At $`v=0`$ the function is zero. At the disk center, $`F(S)\le e^{-3}F(S/2)`$ gives $`U(0)\ge1-4e^{-3}>4/5`$. For the last inequality, $`e>2.7182818283>2.718`$ gives $`e^3>(2718/1000)^3=20.079290232>20`$. The first strict estimate is `Real.exp_one_gt_d9` in mathlib, and the comparisons of rational numbers are exact.
 
 Divide by the square of the disk Blaschke factor at each zero $`q_i/S-1`$. The quotient is analytic, and the factors have unit modulus on the circle. The maximum modulus principle gives
 
 ```math
-\frac12\le 8\prod_{i=1}^m(1-q_i/S)^2\le 8\exp\left(-2\sum_{i=1}^m q_i/S\right).
+\frac45\le 8\prod_{i=1}^m(1-q_i/S)^2\le 8\exp\left(-2\sum_{i=1}^m q_i/S\right).
 ```
 
-Thus $`a\sum_i q_i\le3\log16`$. Combining the two estimates gives the stated lower bound after taking the infimum. See [SharpPrefix.lean](../ResetSpan/SharpPrefix.lean), [DoubleBlaschke.lean](../ResetSpan/DoubleBlaschke.lean) and [DoubleContact.lean](../ResetSpan/DoubleContact.lean).
+Thus $`a\sum_i q_i\le3\log10`$. Combining the two estimates gives the stated lower bound after taking the infimum. The earlier estimate $`|U(0)|\ge1/2`$ gave the denominator $`3\log16`$. See [CenterBound.lean](../ResetSpan/CenterBound.lean), [SharpPrefix.lean](../ResetSpan/SharpPrefix.lean), [DoubleBlaschke.lean](../ResetSpan/DoubleBlaschke.lean) and [DoubleContact.lean](../ResetSpan/DoubleContact.lean).
 
 ## 3. Realizing all minima in quadratic span
 
@@ -106,6 +106,8 @@ The largest site is 1 and the smallest is at least $`\varepsilon/(2k)=1/(2\cdot1
 
 ## Formal verification and open questions
 
-The moment estimates and quadrature are in [PositiveMoment.lean](../ResetSpan/PositiveMoment.lean) and [GaussPack.lean](../ResetSpan/GaussPack.lean). The smooth matching and the parameter selection are in [Newton.lean](../ResetSpan/Newton.lean) and [GlobalSelection.lean](../ResetSpan/GlobalSelection.lean). [Main.lean](../ResetSpan/Main.lean) contains `ResetSpan.strengthened_span_bounds`, `ResetSpan.quadratic_construction` and `ResetSpan.quadratic_growth`. Run `./verify.sh` at the project root to rebuild, audit the named declarations, and replay the core modules. The audited main results depend on `propext`, `Classical.choice` and `Quot.sound`.
+The moment estimates and quadrature are in [PositiveMoment.lean](../ResetSpan/PositiveMoment.lean) and [GaussPack.lean](../ResetSpan/GaussPack.lean). The smooth matching and the parameter selection are in [Newton.lean](../ResetSpan/Newton.lean) and [GlobalSelection.lean](../ResetSpan/GlobalSelection.lean). [CenterBound.lean](../ResetSpan/CenterBound.lean) contains `ResetSpan.minimalSpan_center_lower` and `ResetSpan.center_span_bounds`. [Main.lean](../ResetSpan/Main.lean) retains the previous $`3\log16`$ result and the construction and growth theorems. Run `./verify.sh` at the project root to rebuild, audit the named declarations, and replay the core modules. The audited main results depend on `propext`, `Classical.choice` and `Quot.sound`.
+
+The effective threshold $`m\ge2,\ m\ge2/\varepsilon^2`$ gives $`D_m/m^2\ge(1-\varepsilon)/(3\log10)`$ for any $`\varepsilon>0`$. In particular, the limit inferior is at least $`1/(3\log10)`$. [Asymptotic.lean](../Asymptotic.lean)
 
 Does $`D_m/m^2`$ converge? Its possible limit and near-minimal site layouts and weights remain to be determined. The current proof controls the growth order and explicit bounds.
