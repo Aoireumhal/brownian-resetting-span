@@ -31,4 +31,6 @@ The script uses the pinned Lean and mathlib revisions, builds from source, check
 
 The three standard Lean axioms in the audit are `propext`, `Classical.choice` and `Quot.sound`. The limit of $D_m/m^2$, its value if it exists, and the structure of near-minimal layouts remain open.
 
+For any positive tolerance $\varepsilon$, the normalized span is at least $(1-\varepsilon)/(3\log 16)$ whenever $m\ge2$ and $m\ge2/\varepsilon^2$. The corollary also gives a formal lower bound for the limit inferior. After building the project, run `lake env lean Asymptotic.lean`. [Effective threshold and limit inferior](Asymptotic.lean)
+
 The proof development and exposition used AI assistance. The verification records describe machine checks. This repository is a public research manuscript.
