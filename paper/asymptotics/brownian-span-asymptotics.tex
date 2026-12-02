@@ -1,0 +1,399 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.9in,bottom=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Sharp Spatial Span for Multiple Optimal Brownian Resetting Rates}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\E}{\mathbb E}
+\title{The Sharp Spatial Span for Multiple Optimal Brownian Resetting Rates}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{AI contribution.} OpenAI's Codex did most of the proof development and drafting. The project initiator directed the research and requested follow-up investigations.
+
+\medskip
+\noindent\textbf{Verification scope.} This supplement gives an analytical proof of the sharp asymptotic and the layout limits. The repository's Lean development verifies the finite-span bounds, the quadratic order, and a weaker explicit lower limit \cite{span}.
+
+\begin{abstract}
+A one-dimensional Brownian particle searches for an absorbing target while its initial and resetting locations are sampled from the same law on $m$ distinct positive sites. Let $D_m$ be the infimum of the ratio of the farthest to the nearest site among laws with $m$ different globally optimal resetting rates. We prove that $D_m/m^2$ tends to $16/j_{1,1}^2$, where $j_{1,1}$ is the first positive zero of the Bessel function $J_1$. The next term in $D_m$ is $(2^{10/3}\alpha_1/j_{1,1}^2)m^{4/3}$, where $\alpha_1$ is the largest negative zero of the Airy function $\operatorname{Ai}$. The remainder is $O(m\log m)$. We classify the possible limiting contact multiplicities, construct positive normalized laws by Gaussian quadrature, and identify two different spatial limits for the minimizing layouts. The equal-site empirical law has density $(2/\pi)\sqrt{(1-y)/y}$ after normalization by the farthest distance. The physical resetting law has density $(\pi/2)\sin(\pi y/2)$. Both limits hold for the one-contact and two-contact types of limits of minimizing sequences.
+\end{abstract}
+
+\section{Model and results}
+We use diffusion coefficient one and an absorbing target at zero. The initial position and each position reached upon resetting are independent draws from a law with probabilities $p_i>0$ at
+$0<a_1<\cdots<a_m$, with $\sum_i p_i=1$. For resetting rate $r=q^2>0$, the first-passage transform without resetting is $e^{-a_iq}$. Write
+\[
+ F(q)=\sum_i p_i e^{-a_iq},\qquad
+ T(q)=\frac{1-F(q)}{q^2F(q)}.
+\]
+The numerator divided by $q^2$ is the mean duration of an attempt ending in absorption or resetting, and $F(q)$ is the probability of absorption in the attempt. Renewal gives the displayed mean search time \cite{distributed}. Scaling all $a_i$ by the same positive factor leaves the span $a_m/a_1$ and the number of optimal rates invariant. An earlier construction established that layouts with $m$ different global optima exist, with $D_m=\Theta(m^2)$ \cite{span}.
+
+\begin{theorem}\label{thm:main}
+As $m\to\infty$,
+\[
+ \frac{D_m}{m^2}\longrightarrow \frac{16}{j_{1,1}^2}
+ =1.08977196522\ldots.
+\]
+For each fixed $m\ge2$, every minimizing sequence normalized by $a_1=1$ has a convergent subsequence with all $m$ sites still distinct and positively weighted. In every such limiting layout, let $q_*$ be the contact of highest multiplicity, choosing the faster contact in case of a tie. Along any sequence of these layouts,
+\[
+ mq_*a_1\longrightarrow j_{1,1}^2/4,\qquad
+ \frac{q_*a_m}{m}\longrightarrow4,\qquad
+ \frac1m\sum_{i=1}^m\delta_{a_i/a_m}
+ \ \Longrightarrow\ \frac{2}{\pi}\sqrt{\frac{1-y}{y}}\,\mathbf1_{(0,1)}(y)\,dy.
+\]
+\end{theorem}
+
+The equal-site limit places a fraction $1/3+\sqrt3/(2\pi)$ of the sites in the first quarter of the maximum distance. The physical probability of resetting in the same region has a different limit.
+
+\begin{theorem}[Physical resetting law]\label{thm:physical}
+For the minimizing limiting layouts of Theorem~\ref{thm:main}, let $A_m$ be drawn with probabilities $p_i$ at $a_i$. Then
+\[
+ \frac{m}{q_*\sqrt C}\longrightarrow\frac{\pi}{8},\qquad
+ \frac{A_m}{a_m}\ \Longrightarrow\
+ \frac{\pi}{2}\sin\!\left(\frac{\pi y}{2}\right)\mathbf1_{(0,1)}(y)\,dy,
+ \qquad
+ \frac{C}{a_m^2}\longrightarrow\frac4{\pi^2}.
+\]
+In particular, the limiting probability in the first quarter of the maximum distance is $1-\cos(\pi/8)\approx7.61\%$. If a second, slower contact $q_{\mathrm{s}}$ is present, then $mq_{\mathrm{s}}/q_*\to\infty$ along such layouts.
+\end{theorem}
+
+\section{Saturation and limiting contact multiplicities}
+For $C>0$ write $f_C(q)=(1+Cq^2)^{-1}$ and $G(q)=F(q)-f_C(q)$. At a minimum of value $C$, $G$ has a zero, and the inequality $T\ge C$ is equivalent to $G\le0$. We count zeros with multiplicity throughout this section.
+
+\begin{lemma}\label{lem:zeros}
+For a probability law with $h$ distinct positive sites, $G$ has at most $2h$ positive zeros. If the positive zeros of $G$ have even orders summing to $2h$, they are precisely the global optima of value $C$.
+\end{lemma}
+\begin{proof}
+Let $g(t)=\sum_i p_i\min(t,a_i)$. Then
+\[
+ -\frac{1+Cq^2}{q^2}G(q)
+ =\int_0^\infty e^{-qt}g(t)\,dt-C\sum_i p_i e^{-a_iq}.
+\]
+Application of $\prod_i(\partial_q+a_i)^2$ removes the atoms and leaves the strictly positive integral with density $g(t)\prod_i(t-a_i)^2$. Differentiation under the integral is valid on compact positive $q$ intervals. Each operator $\partial_q+a_i$ is differentiation conjugated by a positive exponential, so each step loses at most one zero by Rolle's theorem, counting multiplicities. This gives the bound even if one begins by selecting an arbitrary finite subset of the zeros. In the even saturated case $G$ is negative for large $q$ and cannot change sign across any zero, proving the claim.
+\end{proof}
+
+Normalize $a_1=1$ along a sequence approaching $D_m$. The sites lie in a fixed bounded interval $[1,B]$ and the probabilities in the closed simplex. The common optimal time is bounded above by $T(1)\le e^B-1$ and bounded away from zero by
+$T(q)\ge(e^q-1)/q^2$. The latter expression diverges at zero and infinity, placing all minimizing $q$ in a fixed compact positive interval. Pass to a subsequence on which the sites, probabilities, optimal time and minimizing rates converge. A cluster of $b$ double zeros gives a zero of order at least $2b$ in the limit by iterated Rolle and locally uniform convergence of derivatives. The limit thus has at least $2m$ zeros counted with multiplicity. Lemma~\ref{lem:zeros} rules out a vanished probability or a merged site, and shows that no additional positive zeros are possible. Write the distinct contact centers as $x_1<\cdots<x_\ell$ with orders $2b_j$, where $\sum_j b_j=m$. We call such a layout saturated.
+
+\subsection{Splitting any saturated layout}
+We use the fact that exponentials $e^{-a_iq}$ together with $qe^{-a_iq}$ at any selected sites form an extended Chebyshev system: a nonzero linear combination of its $N$ columns has at most $N-1$ real zeros counted with multiplicities. To see this, apply a product of operators $\partial_q+a_i$ to kill all but one nonzero polynomial--exponential term, and to lower the remaining polynomial to a nonzero constant. With the multiplicity at each site given by its polynomial degree plus one, at most $N-1$ applications suffice. The remaining exponential has no zeros. The same operations also show linear independence.
+
+Fix $C$, and at each center $x_j$ replace the contact by $b_j$ nearby points, with each point listed twice. Set the $2b_j$ prefix Hermite divided differences of $G$ at these nodes equal to zero. At coincidence the difference of order $u$ equals $G^{(u)}(x_j)/u!$. With separated nodes the equations impose $G=G'=0$ at each node. They depend real analytically on all parameters, even through coincidence. For instance the divided difference is the contour integral of $G(z)/\prod(z-z_i)$ around the local cluster, divided by $2\pi i$. Include the normalization $\sum_i p_i=1$.
+
+For the implicit-function theorem, use all $m$ probabilities, all $m$ sites, and the first contact center as unknowns. There are $2m+1$ equations. In the homogeneous linearization omit the highest-order row of the first cluster. The center column is zero on the remaining $2m$ rows. The probability and site variation
+\[
+ \dot G(q)=\sum_i (\dot p_i-p_i\dot a_iq)e^{-a_iq}
+\]
+then has $2m$ zeros counted with multiplicities including normalization at zero. The Chebyshev bound makes it identically zero and forces all its coefficients to vanish. The omitted row now gives a nonzero coefficient for the first center, since $G^{(2b_1)}(x_1)\ne0$. The linearization is invertible. Small perturbations preserve positive probabilities and distinct positive sites; the prescribed separated contacts are global optima by Lemma~\ref{lem:zeros}. This also permits partial splits, and proves that every saturated layout belongs to the closure of the original feasible family.
+
+\subsection{Reducing the number of clusters}
+If $\ell\ge3$, fix $C,a_1$ and treat $a_m$ as a parameter. Use all probabilities, $m-\ell+1$ selected interior sites, and all $\ell$ centers as unknowns. There are enough interior sites since $m-\ell+1\le m-2$. Again the count is $2m+1$. Omitting the highest row at each center leaves $2m-\ell+1$ constraints including normalization, precisely the dimension of the allowed probability and site terms in the Chebyshev system. They must vanish in the homogeneous linearization, and the highest rows then kill the independent center variations. Decreasing $a_m$ produces a saturated layout of smaller span. Since it can be split, this contradicts minimality. In particular a layout with $m\ge3$ separated minimizing rates cannot attain $D_m$.
+
+We next show that in the two-center case the slower contact has order two. Let $E$ be the linear map evaluating a function at zero and taking derivatives through order $2b_j-2$ at both centers. Form a $(2m-1)\times(2m-2)$ matrix $A$ whose columns are $E(e^{-a_iq})$, with $E(qe^{-a_iq})$ inserted just after the associated column at each interior site. Put $\mathcal L(v)=\det[A,v]$. In this row order, $\mathcal L$ is positive on the unit vector of the last retained slow row, negative on that of the last fast row, and
+\[
+ \mathcal L\bigl(E(qe^{-a_mq})\bigr)>0 .
+\]
+Here is a sign verification. For strictly increasing row and column nodes, the kernel $e^{-a q}$ has determinant sign $(-1)^{N(N-1)/2}$, by nonvanishing and coalescing the rows to a Wronskian with Vandermonde in $-a$. Ordered divided differences give the same sign in the confluent limit, and replacing an $a$-derivative column by $qe^{-aq}$ multiplies the determinant by $-1$. Deleting either cluster's last retained row leaves dimension $2m-2$ and $m-2$ such columns, giving a negative minor. The two cofactors have opposite signs because their row indices differ by $2b_2-1$. Appending the last site derivative column gives dimension $2m-1$ and $m-1$ such columns, with positive sign.
+
+With $C,a_1$ fixed and all other sites, probabilities and both centers free, the contact equations have an invertible linearization, as in the preceding arguments. The lower-order rows use the square matrix obtained by adding the last site derivative column to $A$. Suppose $b_1\ge2$ and split the slow cluster using distinct symmetric offsets $\sigma d_i$ with $\sum_i d_i=0$, leaving the fast cluster intact. The set of equations is invariant under $\sigma\mapsto-\sigma$, so uniqueness of the implicit solution makes the parameters even. At the moving slow center, with local coordinate $z$, $G$ factors analytically as a unit times $\prod_i(z-\sigma d_i)^2$. This follows from analytic Hermite division with the vanishing node data. At $(z,\sigma)=(0,0)$ the unit equals $G^{(2b_1)}(x_1)/(2b_1)!<0$. The coefficient of $z^{2b_1-2}\sigma^2$ in the product is $-\sum_i d_i^2$, and lower $z$ powers have no $\sigma^2$ coefficient. Evaluation at the fixed centers gives the same coefficients in $E(G)$, since the $O(\sigma^2)$ center shift multiplies vanishing derivatives. Thus $[\sigma^2]E(G)$ is positive in the last retained slow row and zero elsewhere. Consequently
+\[
+ 0<\mathcal L([\sigma^2]E(G))
+ =-p_m[\sigma^2]a_m\,\mathcal L(E(qe^{-a_mq})),
+\]
+which decreases the span and contradicts minimality. This leaves one contact of order $2m$, or a slow double and fast order-$2m-2$ contact.
+
+A two-center minimizer also satisfies a balance condition. Set $h(a)=\mathcal L(E(e^{-aq}))$. Keeping $C$ fixed, now vary $a_1$, solving for the other parameters by the same invertible system. Apply $\mathcal L$ to the derivative of the constraints and use stationarity of $a_m/a_1$ to obtain
+\[
+ p_1a_1 h'(a_1)+p_ma_m h'(a_m)=0.
+\]
+The interior sites are double zeros of $h$ and the endpoints are simple by the Chebyshev bound in the variable $a$.
+
+\section{Moments and Laguerre trial polynomials}
+Choose a cluster of order $2k$, where $k\in\{m-1,m\}$. With $z_i=q_*a_i$, $u=Cq_*^2$, $\theta=\arctan(1/\sqrt u)$ and $\nu=\tan\theta$, put $\omega_i=(1+u)p_i e^{-z_i}$. Contact through derivative $2k-1$ gives
+\begin{equation}\label{eq:moment}
+ \sum_i\omega_i z_i^j=M_j
+ =j!\cos^j\theta\frac{\sin((j+1)\theta)}{\sin\theta}
+ =\sec^2\theta\int_0^\infty x^j\sinc(\nu x)\,x e^{-x}\,dx
+ \quad (0\le j\le2k-1).
+\end{equation}
+The generating function for $M_j/j!$ is $(1+u)/(1+u(1-t)^2)$, and integrating the complex exponential for the sine gives the last identity. Here $\sinc y=\sin(y)/y$ with value 1 at zero. The weights $\omega_i$ are positive and sum to one. Positivity of the moments implies $0<\theta<\pi/(2k)$: at the first integer multiple of $\theta$ reaching $\pi$ the sine would otherwise be nonpositive. For any nonzero polynomial $P$ of degree below $k$, the quotient of the $xP^2$ integral by the $P^2$ integral under the signed density in \eqref{eq:moment} belongs to $[z_1,z_m]$. This follows from the matching positive moments.
+
+Let $d\mu=xe^{-x}dx$ and $p_j=(-1)^j L_j^{(1)}/\sqrt{j+1}$ be its orthonormal Laguerre basis. The Jacobi matrix for multiplication by $x$ has diagonal $2j+2$ and off-diagonal $a_j=\sqrt{j(j+1)}$ linking $j-1$ to $j$. Its compression to degree below $d$ has the zeros of $L_d^{(1)}$ as eigenvalues. For any such zero $\lambda$, the unit polynomial
+\[
+ P_\lambda(x)=\frac{\sum_{j<d}p_j(\lambda)p_j(x)}
+ {\bigl(\sum_{j<d}p_j(\lambda)^2\bigr)^{1/2}}
+\]
+has $\E x=\lambda$ and $\operatorname{Var}(x)=\lambda$ under $P_\lambda^2d\mu$. In fact its multiplication residual is proportional to $p_d$, so the variance is
+$a_d^2p_{d-1}(\lambda)^2/\sum_{j<d}p_j(\lambda)^2$. Christoffel--Darboux gives the denominator as $a_dp'_d(\lambda)p_{d-1}(\lambda)$, and the Laguerre derivative identity gives $\lambda p'_d(\lambda)=a_dp_{d-1}(\lambda)$ \cite{dlmfrec,dlmfcd}.
+
+Write $\lambda_d^-,\lambda_d^+$ for the extreme zeros. Then
+\begin{equation}\label{eq:laglimits}
+ d\lambda_d^-\longrightarrow j_{1,1}^2/4,\qquad \lambda_d^+/d\longrightarrow4.
+\end{equation}
+The first follows from the locally uniform Mehler--Heine formula and simplicity of the first Bessel zero \cite{dlmfasym,dlmfzeros}. The second follows from the row-sum bound $4d+O(1)$ and a constant unit trial vector on the last $\lfloor\sqrt d\rfloor$ coordinates. Its Rayleigh quotient is $4d-o(d)$.
+
+\section{Lower bound at a minimizing limit}
+Along any subsequence, pass to another with $k\nu\to c\in[0,\pi/2]$. For fixed $0<\rho<1$ take $d=\lfloor\rho k\rfloor$ and $\lambda=\lambda_d^+$. Under $P_\lambda^2\,d\mu$, the bounded derivative of $\sinc$ gives
+\[
+ \E\sinc(\nu x)=\sinc(\nu\lambda)+O(\nu\sqrt\lambda)
+ \longrightarrow\sinc(4\rho c).
+\]
+This limit must be nonnegative by \eqref{eq:moment}. If $c>\pi/4$, one could take $\rho<1$ with $\pi<4\rho c<2\pi$. Hence $c\le\pi/4$, and the limit is strictly positive for every fixed $\rho<1$. By Cauchy--Schwarz,
+$|\E[(x-\lambda)\sinc(\nu x)]|\le\sqrt\lambda$. The quotient in \eqref{eq:moment} is therefore $\lambda+O(\sqrt\lambda)$ along this subsequence. This bounds $\liminf z_m/k$ below by $4\rho$, and then by 4.
+
+At the other end take $d=k$ and $\lambda=\lambda_k^-$. The inequalities $\sinc y\ge1-y^2/6$ and $\sinc y\le1$ imply
+\[
+ \E\sinc(\nu x)\ge1-\nu^2(\lambda^2+\lambda)/6=1-o(1),
+ \qquad \E[x\sinc(\nu x)]\le\lambda.
+\]
+Thus $\limsup kz_1\le j_{1,1}^2/4$. Since $k/m\to1$ and the span is $z_m/z_1$, this proves the lower bound in Theorem~\ref{thm:main}. It also shows $\limsup k\tan\theta\le\pi/4$ for any sequence of the minimizing limits.
+
+\section{Positive quadrature and the upper bound}
+We now use $k=m$ and vary $\theta$ over $[0,c_0/m]$, where $c_0=18/25<\pi/4$. At zero use the continuous limiting moment functional. Write $d\mu_\alpha=x^\alpha e^{-x}dx$ for $\alpha=1,2$.
+
+\subsection{Uniform exponential tail control}
+For any fixed $b>4$ there is $\gamma>0$ such that all polynomials of degree below $m+O(1)$ satisfy
+\begin{equation}\label{eq:tail}
+ \int_{bm}^\infty P^2\,d\mu_\alpha
+ \le e^{-\gamma m}\int_0^\infty P^2\,d\mu_\alpha.
+\end{equation}
+For Laguerre parameter $\alpha$, the Jacobi diagonal is $2j+\alpha+1$ and its adjacent coefficients are $\sqrt{j(j+\alpha)}$. Row sums on the finite matrix including the next degree give $\|xP\|_\alpha\le(4d+O(1))\|P\|_\alpha$ for $\deg P<d$. Iterate $\lfloor\epsilon m\rfloor$ times with $4(1+\epsilon)<b$. Dividing the resulting bound on the squared norm by $(bm)^{2\lfloor\epsilon m\rfloor}$ proves \eqref{eq:tail}. The same estimate up to an exponential factor holds with an extra fixed power $(x/m)^j$ in the integrand. Indeed, first apply a fixed number of multiplications by $x/m$, whose norms are uniformly bounded on the relevant finite spaces.
+
+Choose $4<b<\pi/c_0$. For all sufficiently large $m$, $bm\tan(c_0/m)$ stays bounded strictly below $\pi$. On $[0,bm]$ the function $g(x)=\sinc(\nu x)$ has a uniform positive lower bound, and $|g|\le1$ on the tail. It follows from \eqref{eq:tail} that the signed quadratic forms $\int gP^2d\mu_\alpha$ are positive definite on $\deg P<m$, uniformly bounded below by a positive constant times $\int P^2d\mu_\alpha$. Thus both moment matrices $(M_{i+j})_{i,j<m}$ and $(M_{i+j+1})_{i,j<m}$ are positive definite.
+
+Use the first matrix as inner product and the second to define the compressed multiplication operator $A$. It is positive and self-adjoint. The vector 1 is cyclic, since $A^j1=x^j$ for $j<m$. Its simple positive eigenvalues $z_i$ are the quadrature nodes and the squared lengths $\omega_i$ of the projections of 1 onto the eigenspaces are positive. The spectral measure reproduces the prescribed moments through degree $2m-1$. For degrees up to $2m-2$, split the power between two monomials of degree at most $m-1$ and use the inner product. The last moment is $\langle x^{m-1},Ax^{m-1}\rangle$. The ordered nodes and weights depend continuously on $\theta$, by positivity of the metric and simplicity of the spectrum.
+
+\subsection{The two extreme quadrature nodes}
+The nodes are the extrema and intermediate eigenvalues of the quotient $\int xgP^2d\mu/\int gP^2d\mu$ on $\deg P<m$. On $[0,bm]$ the numerator is at most $bm$ times the denominator restricted to this interval. Both tail errors are exponentially small relative to the appropriate Laguerre norm by \eqref{eq:tail}, and $\int xP^2d\mu=O(m)\int P^2d\mu$. Hence $z_m\le bm+o(1)$ uniformly in $\theta$. Let $b\downarrow4$.
+
+For any sufficiently small $\epsilon>0$, choose a fixed-degree polynomial $A_\epsilon(y)$ approximating $\sqrt{\sinc y}$ with relative error $\epsilon$ on a compact interval containing all $[0,bm\nu]$ and bounded away from $\pi$. With $Q(x)=A_\epsilon(\nu x)P(x)$, on $[0,bm]$ the unweighted integrands $Q^2$ and $gP^2$ agree to a factor $1+O(\epsilon)$. For each of $\mu_1,\mu_2$ the tails are exponentially small relative to $\|P\|_\alpha^2$. For $Q$ this uses \eqref{eq:tail} and the fixed-degree multiplication bound $\|A_\epsilon(\nu x)P\|_\alpha=O_\epsilon(\|P\|_\alpha)$. The lower bounds for the signed forms therefore yield, with $K=\deg A_\epsilon$,
+\[
+ \frac{\int xgP^2d\mu}{\int gP^2d\mu}
+ \ge (1-O(\epsilon)-o(1))\frac{\int xQ^2d\mu}{\int Q^2d\mu}
+ \ge (1-O(\epsilon)-o(1))\lambda^-_{m+K}.
+\]
+First let $m\to\infty$ and then $\epsilon\downarrow0$. This gives $\liminf mz_1\ge j_{1,1}^2/4$ throughout the parameter interval. In particular the quadrature spans have upper limit at most $16/j_{1,1}^2$ after division by $m^2$.
+
+\subsection{Normalization of the physical probabilities}
+The quadrature becomes a resetting law when
+\begin{equation}\label{eq:normal}
+ \sum_i\omega_i e^{z_i}=\csc^2\theta.
+\end{equation}
+For fixed sufficiently large $m$, the left side has a finite limit at zero while the right side diverges. At the other endpoint, take $\theta=c_0/m$, $h=m/4$ and $N=2m-1$. The odd Taylor truncation
+\[
+ P(x)=e^h\sum_{j=0}^{N}\frac{(x-h)^j}{j!}\le e^x
+\]
+holds for all real $x$ by the Lagrange remainder. Exactness of quadrature implies that the left side of \eqref{eq:normal} is at least the formal moment integral $I$ of $P$.
+
+For clarity, put $\beta=\cos\theta\,e^{i\theta}$ and $E_N(z)=\sum_{j=0}^Nz^j/j!$. The exponential moment series is
+$\operatorname{Im}(e^{i\theta}/(1-\beta t))/\sin\theta$ for real $t$ near zero. Multiply the series by $e^{-ht}$ and sum its coefficients through degree $N$. Summing the geometric inner series and using $e^{i\theta}/(1-\beta)=i/\sin\theta$ gives
+\[
+ I\sin^2\theta=e^h\operatorname{Re}\bigl(E_N(-h)-\beta^{2m}E_N(-h/\beta)\bigr).
+\]
+For $z=-h$ and $z=-h/\beta$, eventually $|z|/(2m)\le5/36$. The exponential tail times $e^h$ is at most
+$(1-5/36)^{-1} e^{m/4}(5e/36)^{2m}$, which tends to zero exponentially. Using $1/\beta=1-i\tan\theta$, we conclude that
+\[
+ I\sin^2\theta
+ =1-\cos^{2m}\theta\,\cos(2m\theta+h\tan\theta)+o(1)
+ \longrightarrow 1-\cos(81/50)>1.
+\]
+Thus the normalization equation has a solution $\theta_m\in(0,c_0/m)$ by continuity. Choose $q_*=1$, $C=\cot^2\theta_m$, $a_i=z_i$ and $p_i=\sin^2\theta_m\,\omega_i e^{z_i}$. All sites and weights are positive and the weights sum to one. Matching the moments makes $G$ vanish to order at least $2m$ at $q_*=1$. Lemma~\ref{lem:zeros} proves global optimality and exact contact order. The splitting argument turns this layout into one with $m$ distinct global optima and arbitrarily close span. Along with the bounds on the quadrature extremes this proves the upper bound in Theorem~\ref{thm:main}.
+
+\section{Equal-site distribution at the minimizing limit}
+The lower bound already established $\liminf z_m/m\ge4$ and $\limsup mz_1\le j_{1,1}^2/4$. The limit of their ratio is the quotient of these two bounds. Both limits must therefore be equalities.
+
+For the bulk, fix $0<s<1$ and $d=\lfloor sk\rfloor$. In the discrete measure $\sum\omega_i\delta_{z_i}$ compress multiplication to polynomials of degree below $d$. Its eigenvalues $\xi_1\le\cdots\le\xi_d$ interlace the ordered physical nodes,
+\[
+ z_i\le\xi_i\le z_{i+m-d}\qquad(1\le i\le d).
+\]
+This is the usual variational interlacing for a compression of $\operatorname{diag}(z_1,\ldots,z_m)$. The polynomial columns have rank $d$ because the sites are distinct. The compressed Rayleigh quotients use only moments through degree $2d-1$, so they agree with the signed Laguerre quotients in \eqref{eq:moment}.
+
+Since $\limsup k\tan\theta\le\pi/4$, one may take $b>4$ with $bd\tan\theta$ bounded strictly below $\pi$. Apply the tail argument with $d$ in place of $m$. For fixed $\epsilon>0$ choose fixed-degree approximants of both $\sqrt{\sinc y}$ and $1/\sqrt{\sinc y}$ with relative error $\epsilon$ on the resulting compact interval. Denote their maximum degree by $K$. Write $\lambda_i^{(h)}$ for the ordered zeros of $L_h^{(1)}$. Uniform comparison of the quadratic forms as above and the min--max principle give
+\[
+ (1-O(\epsilon)-o(1))\lambda_i^{(d+K)}
+ \le\xi_i\le
+ (1+O(\epsilon)+o(1))\lambda_i^{(d-K)}
+ \qquad(1\le i\le d-K).
+\]
+For the lower inequality, multiply each signed-weight trial space by the approximation to $\sqrt{\sinc(\nu x)}$ and use the unweighted min--max principle in degree below $d+K$. For the upper inequality take the first $i$ unweighted eigenvectors in degree below $d-K$ and multiply by the approximation to $1/\sqrt{\sinc(\nu x)}$. The comparison controls the quotient of every nonzero vector in each trial space. The fixed-degree tail and norm estimates used above apply to each multiplier.
+
+To identify the unweighted limiting law, let $J_d$ be the standard Laguerre Jacobi matrix. Expand $d^{-1}\operatorname{tr}[(J_d/d)^\ell]$ for a fixed nonnegative integer $\ell$. A closed walk of length $\ell$ starting at an interior index $j$ has a factor $2j/d+O_\ell(d^{-1})$ for a horizontal step and $j/d+O_\ell(d^{-1})$ for an up or down step. The total walk weight at leading order is the constant coefficient of $(2+z+z^{-1})^\ell$ times $(j/d)^\ell$. The boundary rows contribute $O_\ell(d^{-1})$. A Riemann sum gives
+\[
+ \lim_{d\to\infty}\frac1d\operatorname{tr}[(J_d/d)^\ell]
+ =\binom{2\ell}{\ell}\int_0^1u^\ell\,du
+ =\frac{1}{\ell+1}\binom{2\ell}{\ell}.
+\]
+The density $(2\pi)^{-1}\sqrt{(4-x)/x}$ on $(0,4)$ has these moments by substituting $x=4\sin^2 t$. All scaled eigenvalues lie in a fixed compact interval by the row-sum bound, so polynomial approximation gives weak convergence. This is the parameter-one Marchenko--Pastur law.
+
+The comparison of $\xi_i$ to the standard zeros is unaffected by the fixed rank shifts $K$ after scaling by $d$. Letting $d\to\infty$ and then $\epsilon\downarrow0$, and using continuity of the limiting distribution function, shows that the $\xi_i/d$ have the same law in the limit. For any threshold, interlacing places the difference between the counts of physical and compressed nodes below that threshold between 0 and $m-d$. Divide by $m$, use $d/m\to s$, and finally let $s\uparrow1$. This proves the same weak limit for the $z_i/m$. Dividing by $z_m/m\to4$ gives the claimed law for $a_i/a_m$.
+
+\section{The physical resetting law}
+\label{sec:physical}
+Let $\nu_m=\tan\theta$ for a minimizing limiting layout and use $d\mu=xe^{-x}dx$. The high contact has order $2k$, where $k=m$ or $m-1$. We first recover the physical probabilities on compact subsets of the scaled interval $(0,4)$ by converting a smooth test into a polynomial square in \eqref{eq:moment}.
+
+\begin{lemma}[Exponentially weighted approximation]\label{lem:expapprox}
+Let $v\in C_c^\infty((0,4))$ be real-valued, and let $k\in\{m-1,m\}$. There are real polynomials $P_m$ of degree below $k$ such that, for every $A>0$,
+\begin{align*}
+ \sup_{x\ge0}\big|e^{-x/2}P_m(x)-v(x/m)\big|&=O_{v,A}(m^{-A}),\\
+ \|P_m-e^{x/2}v(x/m)\|_{L^2(\mu)}&=O_{v,A}(m^{-A}).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Use the expansion of $U_m(x)=e^{x/2}v(x/m)$ in $L_n^{(1)}$, whose squared norm is $n+1$. Write $\widehat v(t)=\int_{\mathbb R}v(y)e^{-ity}\,dy$. The coefficient of $L_n^{(1)}$ is
+\begin{equation}\label{eq:lagfourier}
+ b_{n,m}=\frac{(-1)^n}{2\pi}\int_{\mathbb R}
+ \widehat v(t)(1/2-it/m)^{-2}
+ \exp\bigl(2in\arctan(2t/m)\bigr)\,dt.
+\end{equation}
+Indeed, for $\operatorname{Re}s>0$,
+\[
+ \frac{1}{n+1}\int_0^\infty L_n^{(1)}(x)xe^{-sx}\,dx
+ =\frac{(s-1)^n}{s^{n+2}}.
+\]
+This identity follows by integrating the Rodrigues formula by parts $n$ times \cite{dlmflap}. Substitute $s=1/2-it/m$ and apply Fourier inversion to obtain \eqref{eq:lagfourier}. The interchange is justified by exponential decay in $x$ and the Schwartz decay of $\widehat v$.
+
+For $k\le n\le m^{3/2}$, separate the phase $e^{4int/m}$ and restrict first to $|t|\le m^{1/12}$. The remaining phase exponent
+$R_{n,m}(t)=2n(\arctan(2t/m)-2t/m)$ is $O(m^{-5/4})$. For each $B>0$ the factor $(1/2-it/m)^{-2}e^{iR_{n,m}(t)}$ admits a polynomial approximation in $t$ with uniform error $O_B(m^{-B})$ on this interval. To see this, truncate the arctangent at a sufficiently high fixed odd degree, expand the exponential of the resulting small polynomial to sufficiently high fixed order, and truncate the rational factor's power series. The resulting degree is fixed for each $B$ and the coefficients are bounded uniformly in this range of $n,m$. By the rapid decay of $\widehat v$, extending the polynomial integrals back to $\mathbb R$ changes them by $O_{v,B}(m^{-B})$. Each such integral is proportional to a derivative of $v$ at $4n/m$. Since $4n/m\ge4-4/m$ and the support stays a fixed distance below 4, all those derivatives vanish for large $m$. Thus $b_{n,m}=O_{v,B}(m^{-B})$ on this range.
+
+For $n>m^{3/2}$, the reciprocal derivative of the full phase is $(m/4n)(1+4t^2/m^2)$. Integrating by parts $J$ times costs $(m/n)^J$ times a constant depending on $v,J$. The remaining factors involve derivatives of the amplitude and polynomials in $t$ of fixed degrees, so are integrable with uniform bounds by Schwartz decay. All boundary terms vanish. Combining both ranges gives, for every fixed $\ell,A\ge0$,
+\[
+ \sum_{n\ge k}(n+1)^\ell |b_{n,m}|=O_{v,\ell,A}(m^{-A}).
+\]
+Indeed, the first range is bounded by $O(m^{3(\ell+1)/2-B})$ and the second by $O(m^{3(\ell+1)/2-J/2})$.
+
+Take $P_m=\sum_{n<k} b_{n,m}L_n^{(1)}$. Completeness and orthogonality give the $L^2$ estimate. The Laguerre bound
+$e^{-x/2}|L_n^{(1)}(x)|\le n+1$ on $[0,\infty)$ \cite{dlmfineq} gives absolute uniform convergence of the weighted series and the required uniform tail estimate. Its continuous sum agrees with $v(x/m)$ in $L^2(x\,dx)$, hence pointwise.
+\end{proof}
+
+\subsection{Bulk probabilities and endpoint masses}
+
+Write $z_i=q_*a_i$ and $\Lambda_m=\sum_i p_i\delta_{z_i/m}$. By the weighted uniform estimate of Lemma~\ref{lem:expapprox} and $\sum_i p_i=1$, replacing $v(z_i/m)^2$ by $e^{-z_i}P_m(z_i)^2$ in its $\Lambda_m$ integral incurs an error smaller than every inverse power of $m$. Use $p_i=\sin^2\theta\,\omega_i e^{z_i}$ and apply \eqref{eq:moment} to $P_m^2$ of degree at most $2k-2$. The replacement of $P_m^2$ by $U_m^2$ in the resulting integral is controlled by the $L^2$ bound, $\|U_m\|_{L^2(\mu)}=O(m)$ and $|\sinc|\le1$. We obtain, for any fixed $A>0$,
+\begin{equation}\label{eq:physicalbulk}
+ \int v(y)^2\,d\Lambda_m(y)
+ =(m\nu_m)\int_0^4 \sin(m\nu_m y)v(y)^2\,dy+O_{v,A}(m^{-A}).
+\end{equation}
+Here we used $\sin^2\theta\sec^2\theta=\nu_m^2$ and changed variables $x=my$. A square difference, using a smooth cutoff equal to one on the test function's support, gives the same statement for all real $C_c^\infty((0,4))$ tests.
+
+Pass to an arbitrary subsequence along which $m\nu_m\to c\in[0,\pi/4]$ and $\Lambda_m$ has a weak limit $\Lambda$. Such subsequences exist because $z_m/m\to4$. Then \eqref{eq:physicalbulk} shows that $\Lambda$ has density $c\sin(cy)$ on $(0,4)$. Its only remaining possible mass is at 0 and 4. For $\tau>0$, global optimality gives the pointwise transform bounds
+\begin{equation}\label{eq:physicalbounds}
+ e^{-\tau z_m/m}
+ \le L_m(\tau):=F(q_*\tau/m)
+ \le \frac{(m\nu_m)^2}{(m\nu_m)^2+\tau^2}.
+\end{equation}
+The strictly positive lower limit excludes $c=0$. The upper bound passes to $L(\tau)=\int e^{-\tau y}\,d\Lambda(y)$. Letting $\tau\to\infty$ excludes an atom at 0. Normalization then gives $\Lambda\{4\}=\cos(4c)\ge0$. Integrating the interior density and adjoining this atom gives
+\begin{equation}\label{eq:laplacegap}
+ \frac{c^2}{c^2+\tau^2}-L(\tau)
+ = e^{-4\tau}\frac{\tau\big[c\sin(4c)-\tau\cos(4c)\big]}{c^2+\tau^2}.
+\end{equation}
+The right-hand side is nonnegative for every $\tau>0$. This forces $\cos(4c)\le0$, hence $\cos(4c)=0$ and $c=\pi/8$. The atom at 4 therefore vanishes as well. The argument identifies every subsequential limit. Dividing $z_i/m$ by $z_m/m\to4$ proves Theorem~\ref{thm:physical}, and the limit of $C/a_m^2$ follows from $C/a_m^2=(\nu_m z_m)^{-2}$. Also $\max_i p_i\to0$, since a subsequence of uniformly positive individual masses on a compact interval would produce an atom.
+
+\subsection{A slower contact cannot remain on the macroscopic scale}
+
+When a second, slower contact $q_{\mathrm{s}}$ is present, put $\tau_m=mq_{\mathrm{s}}/q_*$. It attains the upper bound in \eqref{eq:physicalbounds}. A finite positive subsequential limit of $\tau_m$ would contradict the strictly positive right-hand side of \eqref{eq:laplacegap} at $c=\pi/8$. Convergence of the transforms along such a subsequence follows from weak convergence and uniformly bounded supports. To exclude $\tau_m\to0$, write $b_m=\int y\,d\Lambda_m(y)\to8/\pi$. Uniform Taylor expansion gives
+\[
+ \tau\frac{-L_m'(\tau)}{L_m(\tau)}-2(1-L_m(\tau))
+ =-b_m\tau+O(\tau^2).
+\]
+The remainder is uniform by the bounded supports. The expression is negative for all sufficiently small positive $\tau$, whereas it vanishes at a positive optimal rate by stationarity of $T$. Thus $\tau_m\to\infty$ along any sequence of two-contact minimizing layouts.
+
+\subsection{Resetting probability by rank}
+
+Let $H_m(u)$ be the total probability of the closest $\lfloor mu\rfloor$ sites, for $0\le u\le1$. Write $F$ for the $\operatorname{Beta}(1/2,3/2)$ distribution function and $P(x)=1-\cos(\pi x/2)$ on $[0,1]$. Then $H_m$ converges uniformly to the strictly convex function $H=P\circ F^{-1}$. Indeed, for fixed $0<u<1$, convergence of the equal-site law and strict increase of $F$ give convergence of the corresponding site to $F^{-1}(u)$. Bracketing that site by fixed cutoffs in the weighted law gives $H_m(u)\to H(u)$. The endpoints are exact. Monotonicity and a finite partition on which $H$ has small oscillation give uniform convergence. With $x=F^{-1}(u)$, the derivative
+\[
+H'(u)=\frac{\pi^2}{4}\sqrt{\frac{x}{1-x}}\sin(\pi x/2)
+\]
+is strictly increasing. After taking $m\to\infty$, the closest and farthest fractions $u\downarrow0$ carry respective masses
+\[
+H(u)\sim \frac{\pi^6}{2048}u^4,
+\qquad
+1-H(1-u)\sim \frac\pi2\left(\frac{3\pi}{4}\right)^{2/3}u^{2/3}.
+\]
+These follow from $F(x)\sim4\sqrt{x}/\pi$, $P(x)\sim\pi^2x^2/8$, $1-F(1-x)\sim4x^{3/2}/(3\pi)$ and $1-P(1-x)\sim\pi x/2$. Since $P(2/3)=1/2$, the farthest fraction $1-F(2/3)\approx0.0917211$ of the sites carries half the limiting probability.
+
+\section{The Airy correction to the span}
+
+\begin{theorem}
+Let $\alpha_1=-2.3381074104\ldots$ be the largest negative zero of the Airy function $\operatorname{Ai}$. Then
+\[
+ D_m=\frac{16}{j_{1,1}^2}m^2
+      +\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}
+      +O(m\log m).
+\]
+The second coefficient is approximately $-1.60514187920$.
+\end{theorem}
+
+\begin{proof}
+Let $d$ denote the number of quadrature nodes specified by the truncated moments \eqref{eq:moment}. For a minimizing limit take $d=k\in\{m-1,m\}$ and use $m\nu\to\pi/8$ from Theorem~\ref{thm:physical}. For the upper-bound construction take $d=m$ and $0\le\theta\le0.72/m$. In both cases $d\nu\le c_1=0.74$ for large $m$. Write $\xi_d^-,\xi_d^+$ for the extreme eigenvalues of compressed multiplication under the weight $g(x)xe^{-x}$, where $g(x)=\sinc(\nu x)$.
+
+Fix $4<b<\pi/c_1$ and $bc_1<R<\pi$. The functions $\sqrt{\sinc y}$ and $1/\sqrt{\sinc y}$, both set to one at zero, have analytic extensions to $|y|<\pi$. On $[0,bc_1]$, Cauchy's bound on $|y|=R$ gives $O(d^{-3})$ errors for their Taylor truncations $A,B$ of degree $K=\lceil C\log d\rceil$ with a sufficiently large fixed $C$. The functions are bounded away from zero on the real interval, so these are also relative errors. On $[0,bd]$, multiplication by $A(\nu x)$ compares the signed quadratic forms with the ordinary Laguerre forms, and $B(\nu x)$ gives the reverse comparison.
+
+The tail estimate \eqref{eq:tail} holds for degrees below $d+O(\log d)$, since such extra degrees are absorbed by the fixed slack $4(1+\epsilon)<b$ in the iteration. In each Laguerre norm $\|\cdot\|_\alpha$, $\alpha=1,2$, the multiplication estimate gives $\|(\nu x)^iP\|_\alpha\le C_2^i\|P\|_\alpha$ for $i\le K$. The coefficient bound thus makes both multiplier norms grow at most polynomially in $d$. Their tails are exponentially small relative to the original norm. Comparing the numerator and denominator separately gives relative $O(d^{-2})$ errors. Using $\alpha=2$ for the numerator keeps this comparison valid at a Rayleigh quotient of order $d^{-1}$.
+
+Multiplication by $A(\nu x)$ embeds the signed trial space into ordinary polynomials of degree below $d+K$. Multiplication by $B(\nu x)$ sends the ordinary extreme eigenvectors of degree below $d-K$ into the signed space. The variational principle gives
+\[
+\begin{aligned}
+(1-O(d^{-2}))\lambda_{d+K}^-&\le\xi_d^-
+       \le (1+O(d^{-2}))\lambda_{d-K}^-,\\
+(1-O(d^{-2}))\lambda_{d-K}^+&\le\xi_d^+
+       \le (1+O(d^{-2}))\lambda_{d+K}^+.
+\end{aligned}
+\]
+The Laguerre soft-edge expansion with parameter $1$ is
+$\lambda_h^+=4h+2^{4/3}\alpha_1h^{1/3}+O(1)$. This follows from the standard Airy terms $4h+4$ and $2^{2/3}\alpha_1(4h+4)^{1/3}$ \cite{dlmfsoft}.
+At the hard edge, $\lambda_h^-=j_{1,1}^2/(4h)+O(h^{-2})$. Indeed the coefficient of $(-y)^i/[i!(i+1)!]$ in $L_h^{(1)}(y/h)/(h+1)$ is multiplied by $\prod_{s=0}^{i-1}(1-s/h)$ for $i\le h$, and is zero thereafter. The product differs from one by at most $i(i-1)/(2h)$. The factorial tail gives an $O(h^{-1})$ error on compact intervals for the series and its first derivative relative to $J_1(2\sqrt y)/\sqrt y$. This limit is positive before its simple first zero, so the first root in $y$ differs by $O(h^{-1})$. Rescaling gives the hard-edge error \cite{dlmfexplicit,dlmfasym}.
+
+The comparisons with $K=O(\log d)$ now give
+\[
+ \xi_d^+=4d+2^{4/3}\alpha_1 d^{1/3}+O(\log d),
+ \qquad
+ \xi_d^-=\frac{j_{1,1}^2}{4d}+O(\log d/d^2).
+\]
+The physical span at a minimizing limit is at least $\xi_d^+/\xi_d^-$ by compression. In the normalized $d=m$ construction the physical sites are exactly the quadrature nodes, and splitting approximates their span arbitrarily closely. Dividing the two expansions proves the claimed coefficient and an $O(d\log d)$ error. Replacing $d=m-1$ by $m$ changes the leading term by $O(m)$, within that error.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{distributed}
+P.~Juli\'an-Salgado, L.~Dagdug, and D.~Boyer,
+\emph{Abrupt transitions in the optimization of diffusion with distributed resetting},
+\href{https://arxiv.org/abs/2507.14483}{arXiv:2507.14483}.
+
+\bibitem{span}
+\emph{Brownian resetting span}, prior proof of the quadratic order and the saturation bound,
+\href{https://github.com/Aoireumhal/brownian-resetting-span/blob/10b61d5/ResetSpan/Main.lean}{Lean feasibility and quadratic order} and
+\href{https://github.com/Aoireumhal/brownian-resetting-span/blob/10b61d5/Asymptotic.lean}{the verified lower limit}.
+
+\bibitem{dlmfrec}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.9}{\S18.9, Recurrence Relations and Derivatives}.
+
+\bibitem{dlmfcd}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.2\#v}{\S18.2(v), Christoffel--Darboux Formula}.
+
+\bibitem{dlmfasym}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.11\#ii}{\S18.11(ii), Formulas of Mehler--Heine Type}.
+
+\bibitem{dlmfzeros}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.16\#iv}{\S18.16(iv), Laguerre Zeros}.
+
+\bibitem{dlmfsoft}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.16.E14}{Eq.~18.16.14, Laguerre soft-edge zeros} and \href{https://dlmf.nist.gov/18.15.E17}{Eq.~18.15.17, the scaling parameter}.
+
+\bibitem{dlmfexplicit}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.5.E12}{Eq.~18.5.12, Laguerre finite series}.
+\bibitem{dlmflap}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.17\#vi}{\S18.17(vi), Laplace Transforms}.
+
+\bibitem{dlmfineq}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.14.E8}{Equation 18.14.8, Laguerre Polynomial Inequality}.
+\end{thebibliography}
+\end{document}
