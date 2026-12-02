@@ -1,6 +1,6 @@
 # 布朗重置的最小空间跨度
 
-[中文证明 PDF](paper/proof.zh-CN.pdf)
+[中文证明 PDF](paper/proof-v1.1.zh-CN.pdf)
 
 [English](README.md) · [阅读证明](paper/proof.zh-CN.md)
 
@@ -32,6 +32,6 @@
 
 公理审计列出三项 Lean 标准公理 `propext`、`Classical.choice` 和 `Quot.sound`。$`D_m/m^2`$ 是否收敛、若收敛其极限值，以及接近最小跨度的布局结构，仍有待确定。
 
-给定任意正误差 $`\varepsilon`$，当 $`m\ge2`$ 且 $`m\ge2/\varepsilon^2`$ 时，归一化跨度至少为 $`(1-\varepsilon)/(3\log 10)`$。同一文件还证明 $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$。构建后运行 `lake env lean Asymptotic.lean`。[有效阈值与下极限](Asymptotic.lean)
+给定任意正误差 $`\varepsilon`$，当 $`m\ge2`$ 且 $`m\ge2/\varepsilon^2`$ 时，归一化跨度至少为 $`(1-\varepsilon)/(3\log 10)`$。同一文件还证明 $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$。默认复验命令会编译这三条渐近推论并审计其公理。[有效阈值与下极限](Asymptotic.lean)
 
 本项目使用 AI 辅助推导和写作。复验记录列出机器检查的范围，本仓库发布研究稿。
