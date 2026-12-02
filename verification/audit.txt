@@ -57,3 +57,6 @@
 'ResetSpan.strengthened_span_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResetSpan.minimalSpan_center_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ResetSpan.center_span_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResetSpan.normalized_span_lower_of_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResetSpan.normalized_span_eventually_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResetSpan.normalized_span_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
