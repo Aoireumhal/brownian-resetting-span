@@ -1,5 +1,7 @@
 # Brownian resetting span
 
+**AI contribution.** OpenAI’s Codex did most of the proof development, Lean formalization, verification scripting, and drafting in English and Chinese. The project initiator directed the research and requested follow-up investigations.
+
 [Chinese proof (PDF)](paper/proof-v1.1.zh-CN.pdf)
 
 [简体中文](README.zh-CN.md) · [Read the proof](paper/proof.en.md)
@@ -34,4 +36,17 @@ The three standard Lean axioms in the audit are `propext`, `Classical.choice` an
 
 For any positive tolerance $`\varepsilon`$, the normalized span is at least $`(1-\varepsilon)/(3\log 10)`$ whenever $`m\ge2`$ and $`m\ge2/\varepsilon^2`$. The same result gives $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$. The default verifier builds all three asymptotic results and audits their axioms. [Effective threshold and limit inferior](Asymptotic.lean)
 
-The proof development and exposition used AI assistance. The verification records describe machine checks. This repository is a public research manuscript.
+## Publication and verification history
+
+CI builds the span bounds and their asymptotic corollaries, then audits 62 declarations. Run `./verify.sh --ci` to reproduce the hosted job. [GitHub Actions runs](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
+
+The manuscript is public on GitHub. This repository lists no arXiv identifier or independent peer-review report for this manuscript. The commits below document public revisions. The first public snapshot sets the limit of what Git history can establish about earlier work.
+
+- [First public proof and bilingual manuscript](https://github.com/Aoireumhal/brownian-resetting-span/commit/dcde612e3a07d802c21f548af5a35397951cdc4d)
+- [Prove the normalized lower limit and an explicit threshold](https://github.com/Aoireumhal/brownian-resetting-span/commit/62ea791da3ecb8e156a8e91b4b80a5e4855a0438)
+- [Strengthen the center estimate and the resulting span bound](https://github.com/Aoireumhal/brownian-resetting-span/commit/2baf162d024ba0701dd1438f2203f19de6deb8e7)
+- [Record the axiom audit of 62 declarations](https://github.com/Aoireumhal/brownian-resetting-span/commit/d020ef1d4cd39f940649a2bac3bc3ceaf2262afd)
+
+[Full commit history](https://github.com/Aoireumhal/brownian-resetting-span/commits/main/) · [License terms](LICENSE)
+
+Project-authored software is available under Apache-2.0. Original manuscripts, figures, and documentation are available under CC BY 4.0.

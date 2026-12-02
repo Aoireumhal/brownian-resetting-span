@@ -1,5 +1,7 @@
 # 布朗重置的最小空间跨度
 
+**AI 参与说明。** 证明推导、Lean 形式化、核验脚本和中英文稿件主要由 OpenAI 的 Codex 完成。项目发起人确定研究方向并提出后续研究要求。
+
 [中文证明 PDF](paper/proof-v1.1.zh-CN.pdf)
 
 [English](README.md) · [阅读证明](paper/proof.zh-CN.md)
@@ -34,4 +36,17 @@
 
 给定任意正误差 $`\varepsilon`$，当 $`m\ge2`$ 且 $`m\ge2/\varepsilon^2`$ 时，归一化跨度至少为 $`(1-\varepsilon)/(3\log 10)`$。同一文件还证明 $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$。默认复验命令会编译这三条渐近推论并审计其公理。[有效阈值与下极限](Asymptotic.lean)
 
-本项目使用 AI 辅助推导和写作。复验记录列出机器检查的范围，本仓库发布研究稿。
+## 发布与验证记录
+
+CI 构建跨度界及其渐近推论，并审计 62 项声明。本地可运行 `./verify.sh --ci` 复现。 [查看自动验证记录](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
+
+本项目以 GitHub 研究稿发布。仓库未列出本稿的 arXiv 编号或独立同行评审报告。以下提交可用于追溯公开版本。首次公开前的逐步推导仅在有同期记录时才能还原。
+
+- [首次公开证明与双语稿](https://github.com/Aoireumhal/brownian-resetting-span/commit/dcde612e3a07d802c21f548af5a35397951cdc4d)
+- [证明归一化下极限并给出明确阈值](https://github.com/Aoireumhal/brownian-resetting-span/commit/62ea791da3ecb8e156a8e91b4b80a5e4855a0438)
+- [加强中心估计及其导出的跨度界](https://github.com/Aoireumhal/brownian-resetting-span/commit/2baf162d024ba0701dd1438f2203f19de6deb8e7)
+- [记录 62 项声明的公理审计](https://github.com/Aoireumhal/brownian-resetting-span/commit/d020ef1d4cd39f940649a2bac3bc3ceaf2262afd)
+
+[完整提交历史](https://github.com/Aoireumhal/brownian-resetting-span/commits/main/) · [代码与稿件许可](LICENSE)
+
+项目原创代码依 Apache-2.0 许可，原创论文、图和说明依 CC BY 4.0 许可。
