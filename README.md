@@ -1,6 +1,6 @@
 # Brownian resetting span
 
-[Chinese proof (PDF)](paper/proof.zh-CN.pdf)
+[Chinese proof (PDF)](paper/proof-v1.1.zh-CN.pdf)
 
 [简体中文](README.zh-CN.md) · [Read the proof](paper/proof.en.md)
 
@@ -32,6 +32,6 @@ The script uses the pinned Lean and mathlib revisions, builds from source, check
 
 The three standard Lean axioms in the audit are `propext`, `Classical.choice` and `Quot.sound`. The limit of $`D_m/m^2`$, its value if it exists, and the structure of near-minimal layouts remain open.
 
-For any positive tolerance $`\varepsilon`$, the normalized span is at least $`(1-\varepsilon)/(3\log 10)`$ whenever $`m\ge2`$ and $`m\ge2/\varepsilon^2`$. The same result gives $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$. After building the project, run `lake env lean Asymptotic.lean`. [Effective threshold and limit inferior](Asymptotic.lean)
+For any positive tolerance $`\varepsilon`$, the normalized span is at least $`(1-\varepsilon)/(3\log 10)`$ whenever $`m\ge2`$ and $`m\ge2/\varepsilon^2`$. The same result gives $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$. The default verifier builds all three asymptotic results and audits their axioms. [Effective threshold and limit inferior](Asymptotic.lean)
 
 The proof development and exposition used AI assistance. The verification records describe machine checks. This repository is a public research manuscript.
