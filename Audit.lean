@@ -56,3 +56,5 @@ import ResetSpan
 #print axioms ResetSpan.sharp_infimum_lower
 #print axioms ResetSpan.minimalSpan_sharp_lower
 #print axioms ResetSpan.strengthened_span_bounds
+#print axioms ResetSpan.minimalSpan_center_lower
+#print axioms ResetSpan.center_span_bounds
