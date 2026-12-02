@@ -22,7 +22,16 @@ The leading-limit theorem starts from the model's physical infimum and identifie
 
 For the Airy coefficient and the remainder estimate, Lean characterizes the Airy zero using the unique solution of $`y''=ty`$ with $`y(0)=1`$ and both $`y`$ and $`y'`$ tending to zero at positive infinity. [Physical Airy expansion](ResetSpan/AiryPhysicalSpan.lean) · [Airy solution and zero](ResetSpan/HardEdgeAiry.lean)
 
-The analytical supplement also gives the limiting contact multiplicities and proves the limiting distributions of sites and resetting probabilities. [English supplement (PDF)](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX source](paper/asymptotics/brownian-span-asymptotics.tex)
+## Where the sites and reset probabilities concentrate
+
+For each fixed site count $`m`$, normalize the nearest site to 1 and take any feasible sequence whose span tends to $`D_m`$ and any componentwise limit of its layout parameters. Write $`a_i`$ for the limiting sites, $`p_i`$ for their reset probabilities, and $`y_i=a_i/a_m`$ for position relative to the farthest site. As $`m\to\infty`$, Lean proves the following weak limits.
+
+| Sampling rule | Finite layout law | Limiting density on $`0<y<1`$ |
+| --- | --- | --- |
+| Choose a site uniformly | $`\frac1m\sum_i\delta_{y_i}`$ | $`\frac{2}{\pi}\sqrt{\frac{1-y}{y}}`$ |
+| Choose a site with its reset probability | $`\sum_i p_i\delta_{y_i}`$ | $`\frac{\pi}{2}\sin\!\left(\frac{\pi y}{2}\right)`$ |
+
+Both limits give zero mass to the endpoints. Uniform sampling gives a $`\operatorname{Beta}(1/2,3/2)`$ law concentrated toward the origin. The physical reset density increases with distance. The joint theorem gives convergence of the corresponding expectations for every continuous test function. [Both laws for minimizing layouts](ResetSpan/MinimizingDistributions.lean) · [English supplement (PDF)](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX source](paper/asymptotics/brownian-span-asymptotics.tex)
 
 ## Lean-verified finite-span bounds
 
@@ -60,7 +69,7 @@ For any positive tolerance $`\varepsilon`$, the normalized span is at least $`(1
 
 ## Publication and verification history
 
-CI builds the finite-span bounds and the two-term expansion, then checks the public declarations listed in [the axiom audit](Audit.lean). Run `./verify.sh --ci` to reproduce the hosted job. [GitHub Actions runs](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
+CI builds the finite-span bounds, the two-term expansion, and both limiting layout laws. It checks every declaration in the axiom audit. [Axiom audit](Audit.lean) Run `./verify.sh --ci` to reproduce the hosted job. [GitHub Actions runs](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
 
 On 2 December 2026, GitHub Actions rebuilt the physical two-term expansion at commit `30eabb4` and passed the audit of all 81 declarations. [Successful verification log](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/46979812253/job/143817545401)
 

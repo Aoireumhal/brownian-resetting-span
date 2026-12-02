@@ -22,7 +22,16 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 
 在 Airy 系数和余项界的形式化证明中，Lean 通过方程 $`y''=ty`$ 的唯一解刻画 Airy 零点，该解满足 $`y(0)=1`$，且 $`y`$ 与 $`y'`$ 在正无穷处都趋于零。[物理跨度的 Airy 展开](ResetSpan/AiryPhysicalSpan.lean) · [Airy 解及其零点](ResetSpan/HardEdgeAiry.lean)
 
-分析附篇还确定了极限布局的接触重数，并证明了位置和重置概率的极限分布。[英文附篇 PDF](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX 源文件](paper/asymptotics/brownian-span-asymptotics.tex)
+## 最小跨度布局中的重置位置和概率
+
+固定点数 $`m`$，把最近位置归一化为 1，取任意一列可行布局，使跨度趋于 $`D_m`$，并取其布局参数的任一收敛子列。记极限位置为 $`a_i`$，重置概率为 $`p_i`$，用最远位置归一化得到 $`y_i=a_i/a_m`$。当 $`m\to\infty`$ 时，Lean 证明了以下两个弱极限。
+
+| 抽样方式 | 有限布局上的分布 | 极限在 $`0<y<1`$ 上的密度 |
+| --- | --- | --- |
+| 等概率抽取一个位置 | $`\frac1m\sum_i\delta_{y_i}`$ | $`\frac{2}{\pi}\sqrt{\frac{1-y}{y}}`$ |
+| 按实际重置概率抽取位置 | $`\sum_i p_i\delta_{y_i}`$ | $`\frac{\pi}{2}\sin\!\left(\frac{\pi y}{2}\right)`$ |
+
+两个极限在端点的质量都为零。等权抽样得到 $`\operatorname{Beta}(1/2,3/2)`$ 分布，越靠近原点，其密度越高。实际重置的极限密度随距离递增。Lean 定理对每个连续测试函数给出相应的积分极限。[两条分布的联合定理](ResetSpan/MinimizingDistributions.lean) · [英文附篇 PDF](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX 源文件](paper/asymptotics/brownian-span-asymptotics.tex)
 
 ## Lean 已核验的有限点数界
 
@@ -60,7 +69,7 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 
 ## 发布与验证记录
 
-CI 构建有限点数的跨度界和两项渐近展开，并逐项检查[公理审计清单](Audit.lean)。本地可运行 `./verify.sh --ci` 复现。 [查看自动验证记录](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
+CI 构建有限点数的跨度界、两项渐近展开和布局的两个极限分布，并逐项核查公理依赖。[公理审计清单](Audit.lean)本地可运行 `./verify.sh --ci` 复现。 [查看自动验证记录](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
 
 2026 年 12 月 2 日，GitHub Actions 在提交 `30eabb4` 上重新构建了原模型的两项展开，全部 81 项声明通过公理审计。[本次成功的验证日志](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/46979812253/job/143817545401)
 
