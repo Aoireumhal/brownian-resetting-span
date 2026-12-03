@@ -35,17 +35,23 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 
 沿同一列极小化极限布局，等概率选一个位置，平均相对距离趋于 $`1/4`$。按实际重置概率抽样，平均相对距离趋于 $`2/\pi\approx 0.63662`$。两种抽样的方差分别趋于 $`1/16`$ 和 $`4/\pi-12/\pi^2`$。Lean 也给出了两个分布的所有非负整数阶极限矩。[两个分布的矩](ResetSpan/LayoutMoments.lean)
 
-对任意相对距离 $`t\in[0,1]`$，落在该距离以内的实际重置概率趋于 $`1-\cos(\pi t/2)`$。取 $`t=2/3`$，极限恰为 $`1/2`$。[各距离的累积概率](ResetSpan/ResetThresholdLaw.lean)
+对任意相对距离 $`t\in[0,1]`$，落在该距离以内的实际重置概率趋于 $`1-\cos(\pi t/2)`$。有限布局的中位数即使有多种取法，也都趋于 $`2/3`$。对每个固定的 $`0<p<1`$，相应分位点趋于 $`(2/\pi)\arccos(1-p)`$。[各距离的累积概率](ResetSpan/ResetThresholdLaw.lean)
+
+若某个有限布局的重置累积分布在整个区间上的误差至多为 $`\varepsilon`$，每个内部概率水平对应的分位点误差都至多为 $`\sqrt{\varepsilon}`$。[有限布局分位点误差定理](ResetSpan/ResetQuantileError.lean)
+
+等权位置的累积分布则趋于 $`(2/\pi)(\arcsin\sqrt{t}+\sqrt{t(1-t)})`$。给定任意误差容限，当位置数充分大时，两种抽样在整个 $`[0,1]`$ 上的累积概率误差都小于该容限。[两个累积分布的一致收敛定理](ResetSpan/UniformLayoutCDF.lean)
 
 ## Lean 已核验的有限点数界
 
 对每个 $`m\ge2`$，跨度满足
 
 ```math
-\frac{m(m+1)-m\sqrt{m+1}}{3\log10}\le D_m\le200000(m-1)^2.
+\frac{m(m+1)-m\sqrt{m+1}}{2\log(110/9)}\le D_m\le\frac{18250}{59}(m-1)^2.
 ```
 
-新的分母 $`3\log10`$ 将上一版分母为 $`3\log16`$ 的下界提高约 20.4%。两侧给出 $`D_m=\Theta(m^2)`$。每个 $`m`$ 都有可行布局，且 $`m`$ 个位置至多产生 $`m`$ 个不同的全局最优正速率。Lean 证明从指定模型的平均首达时间公式出发。[分布重置模型第二节](https://arxiv.org/html/2507.14483v1#S2)
+上界系数由 200000 降至约 309.32。[Lean 合并定理与下界](ResetSpan/SmallDisk.lean) · [上界构造](ResetSpan/Main.lean)
+
+两点共存阈值落在 3.6158092505387966303994 与 3.6158092505387966303995 之间。超过阈值后，每个跨度的共存权重唯一。三点的认证界为 $`4.25<D_3<8.0618187645419395633865`$，精确值仍开放。四点到十点也各有单独认证的上界。上述有限点数结论由书面证明与有理区间计算建立。[有限点数与两点相图的完整证明](paper/finite-layouts.zh-CN.md) · [证明源码与复验程序 ZIP](paper/finite-layout-certificates.zip)
 
 ## 复验
 
@@ -57,10 +63,13 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 
 脚本使用锁定的 Lean 和 mathlib 版本，从源码构建、检查公理清单并重放核心模块。加上 `--full-replay` 可以逐个重放全部模块。
 
+有限点数证书可单独运行 `python3 verification/check_finite_layouts.py`。加上 `--fine-lower` 可复跑两点阈值的附加细分检查。
+
 | 声明 | 证明内容 |
 | --- | --- |
 | [`ResetSpan.normalized_span_tendsto_mathlib`](ResetSpan/SharpSpanLimit.lean) | 原模型的最小跨度除以 $`m^2`$ 的精确极限 |
 | [`ResetSpan.minimalSpan_airy_asymptotic`](ResetSpan/AiryPhysicalSpan.lean) | 原模型跨度的两项展开及 $`O(m\log m)`$ 余项 |
+| [`ResetSpan.deep_span_bounds`](ResetSpan/SmallDisk.lean) | 更强的有限点数双边界 |
 | [`ResetSpan.center_span_bounds`](ResetSpan/CenterBound.lean) | 有限点数的显式双边界 |
 | [`ResetSpan.strengthened_span_bounds`](ResetSpan/Main.lean) | 前一版显式双边界 |
 | [`ResetSpan.quadratic_growth`](ResetSpan/Main.lean) | 二次增长阶和充分大时的可行性 |
@@ -69,11 +78,15 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 
 公理审计列出三项 Lean 标准公理 `propext`、`Classical.choice` 和 `Quot.sound`。
 
-给定任意正误差 $`\varepsilon`$，当 $`m\ge2`$ 且 $`m\ge2/\varepsilon^2`$ 时，归一化跨度至少为 $`(1-\varepsilon)/(3\log 10)`$。同一文件还证明 $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$。默认复验命令会编译这三条渐近推论并审计其公理。[有效阈值与下极限](Asymptotic.lean)
+对任意 $`\varepsilon>0`$，当 $`m\ge\max(2,2/\varepsilon^2)`$ 时，有限点数下界给出 $`D_m/m^2\ge(1-\varepsilon)/(2\log(110/9))`$。[有效阈值与下极限](ResetSpan/SmallDisk.lean)
 
 ## 发布与验证记录
 
 CI 构建有限点数的跨度界、两项渐近展开和布局的两个极限分布，并逐项核查公理依赖。[公理审计清单](Audit.lean)本地可运行 `./verify.sh --ci` 复现。 [查看自动验证记录](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
+
+本版已通过本地构建，124 项声明通过标准公理审计。[逐项公理依赖记录](verification/audit.txt)
+
+GitHub Actions 在提交 `4453c3c` 上重建了位置矩和累积概率的证明，106 项声明全部通过公理审计。[构建与审计日志](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/47036706076/job/144014610483)
 
 GitHub Actions 在提交 `6c8fb7b` 上重建了两个极限分布，全部 96 项声明通过公理审计。[本次构建与审计日志](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/46991625003/job/143859935220)
 

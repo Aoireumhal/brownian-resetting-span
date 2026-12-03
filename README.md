@@ -35,17 +35,23 @@ Both limits give zero mass to the endpoints. Uniform sampling gives a beta distr
 
 For the same minimizing layouts, the mean relative position tends to $`1/4`$ under equal sampling and to $`2/\pi\approx 0.63662`$ under actual resetting. The respective limiting variances are $`1/16`$ and $`4/\pi-12/\pi^2`$. The Lean proof also gives the limiting moments of every nonnegative integer order. [Moments of both layout laws](ResetSpan/LayoutMoments.lean)
 
-At a relative distance $`t\in[0,1]`$, the cumulative reset probability tends to $`1-\cos(\pi t/2)`$. Half the limiting reset probability therefore falls within two thirds of the farthest distance. [Threshold probabilities](ResetSpan/ResetThresholdLaw.lean)
+At a relative distance $`t\in[0,1]`$, the cumulative reset probability tends to $`1-\cos(\pi t/2)`$. Every choice of median for the finite layouts tends to $`2/3`$. More generally, each quantile at a fixed probability $`0<p<1`$ tends to $`(2/\pi)\arccos(1-p)`$. [Threshold probabilities](ResetSpan/ResetThresholdLaw.lean)
+
+If a finite layout’s reset CDF differs from the limiting CDF by at most $`\varepsilon`$ throughout the interval, each interior quantile differs from its limiting value by at most $`\sqrt{\varepsilon}`$. [Finite-layout quantile bound](ResetSpan/ResetQuantileError.lean)
+
+The cumulative fraction of equally sampled sites tends to $`(2/\pi)(\arcsin\sqrt{t}+\sqrt{t(1-t)})`$. For both sampling rules, the error tends to zero uniformly over all thresholds $`0\le t\le1`$. [Uniform convergence of both distribution functions](ResetSpan/UniformLayoutCDF.lean)
 
 ## Lean-verified finite-span bounds
 
 For every $`m\ge2`$, the span satisfies
 
 ```math
-\frac{m(m+1)-m\sqrt{m+1}}{3\log10}\le D_m\le200000(m-1)^2.
+\frac{m(m+1)-m\sqrt{m+1}}{2\log(110/9)}\le D_m\le\frac{18250}{59}(m-1)^2.
 ```
 
-The new denominator $`3\log10`$ strengthens the previous $`3\log16`$ lower bound by about 20.4%. The two bounds establish $`D_m=\Theta(m^2)`$. Every $`m`$ is feasible, and an $`m`$-site distribution has at most $`m`$ distinct global optimal positive rates. The Lean proof starts from the mean first-passage time formula for the specified model. [Distributed resetting model, Section II](https://arxiv.org/html/2507.14483v1#S2)
+The upper coefficient decreases from 200,000 to about 309.32. [Lean statement and lower bound](ResetSpan/SmallDisk.lean) · [Upper-bound construction](ResetSpan/Main.lean)
+
+For two sites, rational interval certificates locate the coexistence threshold between 3.6158092505387966303994 and 3.6158092505387966303995. Above it, every span has a unique coexistence weight. For three sites, the certified bounds are $`4.25<D_3<8.0618187645419395633865`$. Its exact value remains open. Separate certificates give upper bounds for every site count from four to ten. The finite results use analytic proofs and rational interval computations. [Finite-layout proofs (Chinese)](paper/finite-layouts.zh-CN.md) · [Proof sources and checkers (ZIP)](paper/finite-layout-certificates.zip)
 
 ## Verify
 
@@ -57,10 +63,13 @@ Install [elan](https://github.com/leanprover/elan), Git and Python 3, then run f
 
 The script uses the pinned Lean and mathlib revisions, builds from source, checks the axiom list and replays the core modules. Use `./verify.sh --full-replay` to replay all modules.
 
+To rerun the finite-layout certificates separately, run `python3 verification/check_finite_layouts.py`. Add `--fine-lower` to include the optional two-site threshold scan.
+
 | Declaration | What it proves |
 | --- | --- |
 | [`ResetSpan.normalized_span_tendsto_mathlib`](ResetSpan/SharpSpanLimit.lean) | The exact limit of the physical span divided by $`m^2`$ |
 | [`ResetSpan.minimalSpan_airy_asymptotic`](ResetSpan/AiryPhysicalSpan.lean) | The physical two-term expansion with an $`O(m\log m)`$ remainder |
+| [`ResetSpan.deep_span_bounds`](ResetSpan/SmallDisk.lean) | The improved two-sided finite-span estimate |
 | [`ResetSpan.center_span_bounds`](ResetSpan/CenterBound.lean) | The explicit finite-span bounds |
 | [`ResetSpan.strengthened_span_bounds`](ResetSpan/Main.lean) | The previous two-sided bound |
 | [`ResetSpan.quadratic_growth`](ResetSpan/Main.lean) | The asymptotic growth order and eventual feasibility |
@@ -69,11 +78,15 @@ The script uses the pinned Lean and mathlib revisions, builds from source, check
 
 The three standard Lean axioms in the audit are `propext`, `Classical.choice` and `Quot.sound`.
 
-For any positive tolerance $`\varepsilon`$, the normalized span is at least $`(1-\varepsilon)/(3\log 10)`$ whenever $`m\ge2`$ and $`m\ge2/\varepsilon^2`$. The same result gives $`\liminf_{m\to\infty}D_m/m^2\ge1/(3\log10)`$. The default verifier builds all three asymptotic results and audits their axioms. [Effective threshold and limit inferior](Asymptotic.lean)
+For $`\varepsilon>0`$ and $`m\ge\max(2,2/\varepsilon^2)`$, the finite lower bound gives $`D_m/m^2\ge(1-\varepsilon)/(2\log(110/9))`$. [Effective threshold and limit inferior](ResetSpan/SmallDisk.lean)
 
 ## Publication and verification history
 
 CI builds the finite-span bounds, the two-term expansion, and both limiting layout laws. It checks every declaration in the axiom audit. [Axiom audit](Audit.lean) Run `./verify.sh --ci` to reproduce the hosted job. [GitHub Actions runs](https://github.com/Aoireumhal/brownian-resetting-span/actions/workflows/lean.yml)
+
+The local build of this revision passed the standard-axiom audit for all 124 declarations. [Recorded axiom dependencies](verification/audit.txt)
+
+GitHub Actions rebuilt the location moments and threshold probabilities at commit `4453c3c` and audited 106 declarations. [Build and audit log](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/47036706076/job/144014610483)
 
 GitHub Actions rebuilt both limiting distributions at commit `6c8fb7b` and passed the axiom audit for all 96 declarations. [Build and audit log](https://github.com/Aoireumhal/brownian-resetting-span/actions/runs/46991625003/job/143859935220)
 

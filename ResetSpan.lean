@@ -1,3 +1,5 @@
 import ResetSpan.AiryPhysicalSpan
 import ResetSpan.LayoutMoments
-import ResetSpan.ResetThresholdLaw
+import ResetSpan.UniformLayoutCDF
+import ResetSpan.SmallDisk
+import ResetSpan.ResetQuantileError

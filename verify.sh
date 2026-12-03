@@ -21,6 +21,7 @@ lake build ResetSpan Asymptotic
 mkdir -p .lake/verification
 lake env lean Audit.lean | tee .lake/verification/axioms.txt
 python3 verification/check_axioms.py .lake/verification/axioms.txt
+python3 verification/check_finite_layouts.py
 if [[ "${1:-}" == --full-replay ]]; then
   for src in ResetSpan/*.lean ResetSpan.lean Asymptotic.lean; do
     module=${src%.lean}
