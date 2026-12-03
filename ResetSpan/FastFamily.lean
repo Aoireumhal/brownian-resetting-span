@@ -5,7 +5,7 @@ open Set
 namespace ResetSpan.Newton
 open ResetSpan.Quadrature
 
-def rectangle : Set (ℝ × ℝ) := Icc 0.995 1 ×ˢ Icc 1.4 1.6
+def rectangle : Set (ℝ × ℝ) := Icc 0.99 1 ×ˢ Icc 1.4 1.6
 
 theorem residue_unique {k : ℕ} (hk : 0<k) {b δ p p' C : ℝ} (hb : 0<b) (hδ : 0<δ) (hC : 0<C)
     {z z' : NodeParams k} (ok : z∈admissibleNodes k b) (ok' : z'∈admissibleNodes k b)

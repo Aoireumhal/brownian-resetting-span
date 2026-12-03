@@ -42,7 +42,7 @@ theorem cell_sample (k : ℕ) (p : ℝ[X]) {a h : ℝ} (hh : 0<h) (ha : 1≤a) (
 
 /-- The estimate suppressing all polynomial tail and anchor errors uniformly in k. -/
 theorem polynomial_tail {k : ℕ} (hk : 0<k) (p : ℝ[X]) (hp : p.natDegree≤2*k)
-    (y : ℝ) (hy : 200*(k:ℝ)≤y) : |p.eval y|≤Real.exp (y/4)*sampleNorm k p := by
+    (y : ℝ) (hy : 80*(k:ℝ)≤y) : |p.eval y|≤Real.exp (y/4)*sampleNorm k p := by
   classical
   let d := 2*k
   let h := (k:ℝ)/(2*((d:ℝ)+1))

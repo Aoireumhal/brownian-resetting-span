@@ -36,9 +36,9 @@ theorem feasible_of_physical_contacts {k : ℕ} (hk : 0<k) (δ p C b : ℝ) (z :
     (hfast : ∀ j : Fin k, let s : ℝ := 1+(j.val:ℝ)*δ
       ((b^2)⁻¹+C*s^2)*profile z p b s=1 ∧
       ((b^2)⁻¹+C*s^2)*profileSlope z p b s+2*C*s*profile z p b s=0) :
-    feasible (k+1) (200000*(k:ℝ)^2) := by
+    feasible (k+1) ((18250/59)*(k:ℝ)^2) := by
   have hk' : 1≤(k:ℝ) := by exact_mod_cast hk
-  have hscale : b=100000*(k:ℝ) := hb
+  have hscale : b=500*(k:ℝ) := hb
   have hb' : 0<b := by linarith
   have hbp : 3<b := by linarith
   have hkp : 0<(k:ℝ) := by linarith
@@ -69,10 +69,10 @@ theorem feasible_of_physical_contacts {k : ℕ} (hk : 0<k) (δ p C b : ℝ) (z :
       · intro hij
         simp only [A,physicalSupport,Fin.lastCases_castSucc]
         exact div_lt_div_of_pos_right (hz.1 (show i<j from hij)) hb'
-  let d := 2*(k:ℝ)*b
+  let d := 73*(k:ℝ)*b/118
   have hd : 0<d := by dsimp [d]; positivity
-  have cap : d=200000*(k:ℝ)^2 := by dsimp [d]; rw [hscale]; ring
-  have hbound : ∀ i,1≤d*A i ∧ d*A i≤200000*(k:ℝ)^2 := by
+  have cap : d=(18250/59)*(k:ℝ)^2 := by dsimp [d]; rw [hscale]; ring
+  have hbound : ∀ i,1≤d*A i ∧ d*A i≤(18250/59)*(k:ℝ)^2 := by
     refine Fin.lastCases ?_ (fun i => ?_)
     · simp only [A,physicalSupport,Fin.lastCases_last]
       rw [mul_one,cap]
@@ -80,12 +80,12 @@ theorem feasible_of_physical_contacts {k : ℕ} (hk : 0<k) (δ p C b : ℝ) (z :
       · nlinarith [sq_nonneg ((k:ℝ)-1)]
       · rfl
     · simp only [A,physicalSupport,Fin.lastCases_castSucc]
-      rw [show d*(z.2 i/b)=2*(k:ℝ)*z.2 i by dsimp [d]; field_simp]
-      have hlow := (div_lt_iff₀ (show 0<2*(k:ℝ) by positivity)).mp (hz.2.1 i).2.1
-      have hhi := mul_le_mul_of_nonneg_left (hz.2.1 i).2.2.le (show 0≤2*(k:ℝ) by positivity)
+      rw [show d*(z.2 i/b)=73*(k:ℝ)*z.2 i/118 by dsimp [d]; field_simp]
+      have hlow := (div_lt_iff₀ (show 0<73*(k:ℝ) by positivity)).mp (hz.2.1 i).2.1
+      have hhi := mul_le_mul_of_nonneg_left (hz.2.1 i).2.2.le (show 0≤73*(k:ℝ) by positivity)
       constructor
       · linarith
-      · simpa only [← cap] using hhi
+      · rw [← cap]; dsimp [d]; linarith only [hhi]
   have hphys (q : ℝ) : contact P A C q=(1+C*q^2)*profile z p b (q/b)/b^2-1 := by
     rw [contact,physical_laplace z p b q hb']; ring
   obtain ⟨slow,hs,hzero⟩ := hslow
@@ -138,7 +138,7 @@ theorem feasible_of_physical_residual {k : ℕ} (hk : 0<k) (δ p C b : ℝ) (z :
     (hn : p+fastMass b z=1)
     (hmax : ∀ q ∈ Icc (1:ℝ) 3,(1+C*q^2)*profile z p b (q/b)/b^2-1 ≤ 0)
     (hslow : ∃ q ∈ Ioo (1:ℝ) 3,(1+C*q^2)*profile z p b (q/b)/b^2-1=0)
-    (hr : residual k b ((δ,p,C),z)=0) : feasible (k+1) (200000*(k:ℝ)^2) :=
+    (hr : residual k b ((δ,p,C),z)=0) : feasible (k+1) ((18250/59)*(k:ℝ)^2) :=
   feasible_of_physical_contacts hk δ p C b z hb hδ hz hn hmax hslow
     (fun j => contact_equations j.isLt δ p C b z hr)
 

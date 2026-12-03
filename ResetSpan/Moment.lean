@@ -50,7 +50,7 @@ private theorem sample_nonneg (k : ℕ) (p : ℝ[X]) : 0≤sampleNorm k p := by
 
 /-- Applies to both the signed density and the positive reference density. -/
 theorem estimate_tail {k : ℕ} (hk : 0<k) (p : ℝ[X]) (hd : p.natDegree≤2*k)
-    {L : ℝ} (hL : 200*(k:ℝ)≤L) (f : ℝ → ℝ) (hfi : IntegrableOn f (Ioi L))
+    {L : ℝ} (hL : 80*(k:ℝ)≤L) (f : ℝ → ℝ) (hfi : IntegrableOn f (Ioi L))
     (habs : ∀ x, L<x → |f x|≤Real.exp (-x)*x*|p.eval x|) :
     |∫ x in Ioi L, f x| ≤ (∫ x in Ioi L, 4*Real.exp (-(1/2)*x))*sampleNorm k p := by
   have hn := sample_nonneg k p
@@ -58,7 +58,7 @@ theorem estimate_tail {k : ℕ} (hk : 0<k) (p : ℝ[X]) (hd : p.natDegree≤2*k)
   have hi : IntegrableOn (fun x => (4*Real.exp (-(1/2)*x))*sampleNorm k p) (Ioi L) :=
     (hdecay.const_mul 4).mul_const _
   have hab (x : ℝ) (hx : x∈Ioi L) : |f x| ≤ (4*Real.exp (-(1/2)*x))*sampleNorm k p := by
-    have hxy : 200*(k:ℝ)≤x := hL.trans hx.le
+    have hxy : 80*(k:ℝ)≤x := hL.trans hx.le
     have hx0 : 0≤x := le_trans (by positivity) hxy
     have h := mul_le_mul_of_nonneg_left (polynomial_tail hk p hd x hxy) (mul_nonneg (Real.exp_pos (-x)).le hx0)
     have he : Real.exp (-x)*x*(Real.exp (x/4)*sampleNorm k p) =
@@ -72,10 +72,10 @@ theorem estimate_tail {k : ℕ} (hk : 0<k) (p : ℝ[X]) (hd : p.natDegree≤2*k)
   exact (show |∫ x in Ioi L, f x| ≤ ∫ x in Ioi L, ‖f x‖ from hnrm).trans hh
 
 theorem moment_error {C τ : ℝ} (hc : 1≤C) (ht : 0<τ) {p₀ b L : ℝ} (hp₀ : 0≤p₀) (hp₁ : p₀≤1)
-    {k : ℕ} (hk : 0<k) (hL : 200*(k:ℝ)≤L) (hb : L≤b) (p : ℝ[X]) (hd : p.natDegree≤2*k) :
-    |moment hc ht p₀ b p-(∫ x in Ioo 0 L, waveDensity C τ p x)| ≤ 0.01*sampleNorm k p := by
+    {k : ℕ} (hk : 0<k) (hL : 80*(k:ℝ)≤L) (hb : L≤b) (p : ℝ[X]) (hd : p.natDegree≤2*k) :
+    |moment hc ht p₀ b p-(∫ x in Ioo 0 L, waveDensity C τ p x)| ≤ 0.001*sampleNorm k p := by
   have hk' : (1:ℝ)≤k := by exact_mod_cast hk
-  have h200 : 200≤L := by linarith
+  have h80 : 80≤L := by linarith
   have h0 : 0≤L := by linarith
   have b0 : 0≤b := h0.trans hb
   have hi := wave_integrable hc ht p
@@ -94,5 +94,5 @@ theorem moment_error {C τ : ℝ} (hc : 1≤C) (ht : 0<τ) {p₀ b L : ℝ} (hp�
   rw [split_half hi h0,show ∀ a c d : ℝ, a+c-d-a = c-d from fun a c d => by ring]
   exact (abs_sub _ _).trans ((add_le_add htail hanchor).trans (by
     rw [← add_mul]
-    exact mul_le_mul_of_nonneg_right (tail_budget h200 hb) hn))
+    exact mul_le_mul_of_nonneg_right (tail_budget h80 hb) hn))
 end ResetSpan.Quadrature

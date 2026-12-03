@@ -5,12 +5,12 @@ open scoped Topology
 namespace ResetSpan.Newton
 open ResetSpan.Quadrature
 
-def referenceScale (k : ℕ) : ℝ := 100000*(k:ℝ)
+def referenceScale (k : ℕ) : ℝ := 500*(k:ℝ)
 def fastMass {k : ℕ} (b : ℝ) (z : NodeParams k) :=
   (∑ i, z.1 i*Real.exp (z.2 i))/b^2
 
 def admissibleNodes (k : ℕ) (b : ℝ) : Set (NodeParams k) :=
-  {z | StrictMono z.2 ∧ (∀ i,0<z.1 i ∧ 1/(2*(k:ℝ))<z.2 i ∧ z.2 i<b) ∧ fastMass b z<0.001}
+  {z | StrictMono z.2 ∧ (∀ i,0<z.1 i ∧ 118/(73*(k:ℝ))<z.2 i ∧ z.2 i<b) ∧ fastMass b z<0.01}
 
 theorem admissible_open (k : ℕ) (b : ℝ) : IsOpen (admissibleNodes k b) := by
   rw [isOpen_iff_mem_nhds]
@@ -22,11 +22,11 @@ theorem admissible_open (k : ℕ) (b : ℝ) : IsOpen (admissibleNodes k b) := by
         (isOpen_lt (f := fun v : NodeParams k => v.2 i) (g := fun v => v.2 j) (by fun_prop) (by fun_prop)).mem_nhds (hz.1 h)
       exact hh.mono (fun _ hx _ => hx)
     · exact Eventually.of_forall (fun _ hi => (h hi).elim)
-  have bounds : ∀ᶠ v : NodeParams k in 𝓝 z,∀ i,0<v.1 i ∧ 1/(2*(k:ℝ))<v.2 i ∧ v.2 i<b := by
+  have bounds : ∀ᶠ v : NodeParams k in 𝓝 z,∀ i,0<v.1 i ∧ 118/(73*(k:ℝ))<v.2 i ∧ v.2 i<b := by
     apply eventually_all.mpr; intro i
     have h1 : ∀ᶠ v : NodeParams k in 𝓝 z,0<v.1 i :=
       (isOpen_lt continuous_const (g := fun v : NodeParams k => v.1 i) (by fun_prop)).mem_nhds (hz.2.1 i).1
-    have h2 : ∀ᶠ v : NodeParams k in 𝓝 z,1/(2*(k:ℝ))<v.2 i :=
+    have h2 : ∀ᶠ v : NodeParams k in 𝓝 z,118/(73*(k:ℝ))<v.2 i :=
       (isOpen_lt continuous_const (g := fun v : NodeParams k => v.2 i) (by fun_prop)).mem_nhds (hz.2.1 i).2.1
     have h3 : ∀ᶠ v : NodeParams k in 𝓝 z,v.2 i<b :=
       (isOpen_lt (f := fun v : NodeParams k => v.2 i) (by fun_prop) continuous_const).mem_nhds (hz.2.1 i).2.2
@@ -36,12 +36,12 @@ theorem admissible_open (k : ℕ) (b : ℝ) : IsOpen (admissibleNodes k b) := by
   filter_upwards [ord,bounds,hm] with v ho hb hh
   exact ⟨fun _ _ h => ho _ _ h,hb,hh⟩
 
-theorem has_reference {k : ℕ} (hk : 0<k) {p C : ℝ} (hp : p∈Icc 0.995 1) (hc : C∈Icc 1.4 1.6) :
+theorem has_reference {k : ℕ} (hk : 0<k) {p C : ℝ} (hp : p∈Icc 0.99 1) (hc : C∈Icc 1.4 1.6) :
     ∃ z∈admissibleNodes k (referenceScale k), residual k (referenceScale k) ((0,p,C),z)=0 ∧
       (fderiv ℝ (residual k (referenceScale k)) ((0,p,C),z) ∘L ContinuousLinearMap.inr ℝ Parameters (NodeParams k)).IsInvertible := by
   classical
   let b := referenceScale k
-  let L := 200*(k:ℝ)
+  let L := 80*(k:ℝ)
   let τ := 1/(b*Real.sqrt C)
   have hk' : (1:ℝ)≤k := by exact_mod_cast hk
   have hkp : (0:ℝ)<k := by positivity
@@ -53,7 +53,7 @@ theorem has_reference {k : ℕ} (hk : 0<k) {p C : ℝ} (hp : p∈Icc 0.995 1) (h
   have hL : L<b := by dsimp [L,b,referenceScale]; linarith
   have hsqrt : 1≤Real.sqrt C := by
     simpa using Real.sqrt_le_sqrt hc1
-  have hl : τ*L≤1/8 := by
+  have hl : τ*L≤4/25 := by
     dsimp [τ]
     rw [one_div,inv_mul_eq_div,div_le_div_iff₀ (mul_pos hb (Real.sqrt_pos.mpr hCp)) (by norm_num)]
     have hh := mul_le_mul_of_nonneg_left hsqrt hb.le
@@ -73,10 +73,10 @@ theorem has_reference {k : ℕ} (hk : 0<k) {p C : ℝ} (hp : p∈Icc 0.995 1) (h
       _ = _ := by rw [s.image_orderEmbOfFin_univ card]
   have ok : z∈admissibleNodes k b := by
     refine ⟨y.strictMono,fun i => ⟨(get i).2.2,?_,(get i).2.1.trans hL⟩,?_⟩
-    · exact (by rw [div_lt_div_iff₀ (by positivity : 0<2*(k:ℝ)) hkp]; linarith :
-         1/(2*(k:ℝ)) < 1/(k:ℝ)).trans_le (get i).1
+    · exact (by rw [div_lt_div_iff_of_pos_right (by positivity : 0<73*(k:ℝ))]; norm_num :
+         118/(73*(k:ℝ)) < 119/(73*(k:ℝ))).trans_le (get i).1
     · unfold fastMass
-      change (∑ i,w (y i)*Real.exp (y i))/b^2<0.001
+      change (∑ i,w (y i)*Real.exp (y i))/b^2<0.01
       rw [sum_y (fun a => w a*Real.exp a),div_lt_iff₀ (sq_pos_of_pos hb)]
       apply cap.trans_lt
       dsimp [L,b,referenceScale]

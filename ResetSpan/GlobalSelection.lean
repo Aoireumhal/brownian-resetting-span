@@ -21,7 +21,7 @@ theorem score_formula {k : ℕ} {b : ℝ} (hb : 0<b) (z : NodeParams k) (p C q :
 theorem fastContribution_bounds {k : ℕ} {b : ℝ} {z : NodeParams k} (hz : z∈admissibleNodes k b)
     (hb : 0<b) {q : ℝ} (hq : 0≤q) :
     0≤fastContribution b z q ∧ fastContribution b z q≤fastMass b z := by
-  have hy (i : Fin k) : 0≤z.2 i := (by positivity : 0≤1/(2*(k:ℝ))).trans (hz.2.1 i).2.1.le
+  have hy (i : Fin k) : 0≤z.2 i := (by positivity : 0≤118/(73*(k:ℝ))).trans (hz.2.1 i).2.1.le
   have hw (i : Fin k) : 0≤fastWeights z i := mul_nonneg (hz.2.1 i).1.le (Real.exp_pos _).le
   constructor
   · exact div_nonneg (Finset.sum_nonneg fun i _ => mul_nonneg (hw i) (Real.exp_pos _).le) (sq_nonneg _)
@@ -33,7 +33,7 @@ theorem fastContribution_bounds {k : ℕ} {b : ℝ} {z : NodeParams k} (hz : z�
 set_option maxHeartbeats 2000000 in
 theorem selected_family {k : ℕ} (hk : 0<k) :
     ∃ (δ p C : ℝ) (z : NodeParams k),
-      0<δ ∧ p∈Icc 0.995 1 ∧ C∈Icc 1.4 1.6 ∧ z∈admissibleNodes k (referenceScale k) ∧
+      0<δ ∧ p∈Icc 0.99 1 ∧ C∈Icc 1.4 1.6 ∧ z∈admissibleNodes k (referenceScale k) ∧
       residual k (referenceScale k) ((δ,p,C),z)=0 ∧ p+fastMass (referenceScale k) z=1 ∧
       (∀ q∈Icc 1 3,score (referenceScale k) z p C q≤0) ∧
       ∃ q∈Ioo 1 3, score (referenceScale k) z p C q=0 := by
@@ -60,26 +60,26 @@ theorem selected_family {k : ℕ} (hk : 0<k) :
     apply Finset.sum_nonneg
     intro i _
     exact mul_nonneg ((hsol x hx).1.2.1 i).1.le (Real.exp_pos _).le
-  have ms (C : ℝ) (hC : C∈Icc 1.4 1.6) : M (0.995,C)≤0 ∧ 0≤M (1,C) := by
-    have lo : (0.995,C)∈rectangle := ⟨by constructor <;> norm_num,hC⟩
+  have ms (C : ℝ) (hC : C∈Icc 1.4 1.6) : M (0.99,C)≤0 ∧ 0≤M (1,C) := by
+    have lo : (0.99,C)∈rectangle := ⟨by constructor <;> norm_num,hC⟩
     have hi : (1,C)∈rectangle := ⟨by constructor <;> norm_num,hC⟩
     have hcap := (hsol _ lo).1.2.2
     have hnon := positive_mass _ hi
     dsimp [M]; constructor <;> linarith
-  have uniq (C : ℝ) (hC : C∈Icc 1.4 1.6) (p : ℝ) (hp : p∈Icc 0.995 1) (p' : ℝ)
-      (hp' : p'∈Icc 0.995 1) (m : M (p,C)=0) (m' : M (p',C)=0) : p=p' := by
+  have uniq (C : ℝ) (hC : C∈Icc 1.4 1.6) (p : ℝ) (hp : p∈Icc 0.99 1) (p' : ℝ)
+      (hp' : p'∈Icc 0.99 1) (m : M (p,C)=0) (m' : M (p',C)=0) : p=p' := by
     have a := hsol (p,C) ⟨hp,hC⟩
     have u := hsol (p',C) ⟨hp',hC⟩
     apply (residue_unique hk hb hδ (by linarith [hC.1] : 0<C) a.1 u.1 a.2 u.2 ?_).1
     right; dsimp [M] at m m'; linarith
-  have low (p : ℝ) (hp : p∈Icc 0.995 1) (_ : M (p,1.4)=0) : H (p,1.4)≤0 := by
+  have low (p : ℝ) (hp : p∈Icc 0.99 1) (_ : M (p,1.4)=0) : H (p,1.4)≤0 := by
     have h : (p,1.4)∈rectangle := ⟨hp,by constructor <;> norm_num⟩
     obtain ⟨q,hq,peak,_⟩ := peaks (p,1.4) h
     have ok := (hsol _ h).1
     have hh := (fastContribution_bounds ok hb (by linarith [hq.1] : 0≤q)).2.trans ok.2.2.le
     have lt := slow_lower_face hp.2 hh hq.1 hq.2
     rw [← peak]; dsimp [F]; rw [score_formula hb]; linarith
-  have high (p : ℝ) (hp : p∈Icc 0.995 1) (_ : M (p,1.6)=0) : 0≤H (p,1.6) := by
+  have high (p : ℝ) (hp : p∈Icc 0.99 1) (_ : M (p,1.6)=0) : 0≤H (p,1.6) := by
     have h : (p,1.6)∈rectangle := ⟨hp,by constructor <;> norm_num⟩
     obtain ⟨_,_,_,peak⟩ := peaks (p,1.6) h
     have hh := (fastContribution_bounds (hsol _ h).1 hb (by norm_num : 0≤(3/2:ℝ))).1

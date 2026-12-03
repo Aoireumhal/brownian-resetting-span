@@ -105,33 +105,34 @@ theorem sampled_growth (d : ℕ) (u : ℕ → ℝ) (h M y : ℝ) (hp : 0<h) (hM 
       rw [← Finset.mul_sum,hchoose,show 2*y/h=2*(y/h) by ring,mul_pow]
       ring
 
-/-- Absorb the interpolation growth for y ≥ 200 k into one quarter of the
+/-- Absorb the interpolation growth for y ≥ 80 k into one quarter of the
 exponential rate, uniformly for every positive integer k. -/
-theorem absorb_interpolation {k : ℕ} (hk : 0<k) {y : ℝ} (hy : 200*(k:ℝ)≤y) :
+theorem absorb_interpolation {k : ℕ} (hk : 0<k) {y : ℝ} (hy : 80*(k:ℝ)≤y) :
     6*Real.exp ((k:ℝ)+1)*(18*y/k)^(2*k) ≤ Real.exp (y/4) := by
   have hp : (0:ℝ)<k := by exact_mod_cast hk
   have hy' : 0≤y := le_trans (by positivity) hy
-  let z := y/(200*k)
+  let z := y/(80*k)
   have hz : 0≤z := by dsimp [z]; positivity
-  have hz' : z ≤ Real.exp z := by linarith [Real.add_one_le_exp z]
-  have hc : (3600:ℝ)≤Real.exp 9 := by
-    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2.7) (show (2.7:ℝ)≤Real.exp 1 by linarith [Real.exp_one_gt_d9]) 9
+  have hz1 : 1 ≤ z := (le_div_iff₀ (by positivity : 0<80*(k:ℝ))).2 (by linarith)
+  have hz' : z ≤ Real.exp (z-1) := by linarith [Real.add_one_le_exp (z-1)]
+  have hc : (1440:ℝ)≤Real.exp 8 := by
+    have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2.7) (show (2.7:ℝ)≤Real.exp 1 by linarith [Real.exp_one_gt_d9]) 8
     rw [← Real.exp_nat_mul] at h; norm_num at h; linarith
   have hs : (6:ℝ)≤Real.exp 2 := by
     have h := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤2.7) (show (2.7:ℝ)≤Real.exp 1 by linarith [Real.exp_one_gt_d9]) 2
     rw [← Real.exp_nat_mul] at h; norm_num at h; linarith
-  have hterm : 18*y/k≤Real.exp (9+z) := by
-    rw [Real.exp_add,show 18*y/k=3600*z by dsimp [z]; ring]
+  have hterm : 18*y/k≤Real.exp (8+(z-1)) := by
+    rw [Real.exp_add,show 18*y/k=1440*z by dsimp [z]; ring]
     exact mul_le_mul hc hz' hz (Real.exp_pos _).le
   have hpow := pow_le_pow_left₀ (by positivity : 0≤18*y/k) hterm (2*k)
   have hk' : (1:ℝ)≤k := by exact_mod_cast hk
   calc
-    _ ≤ Real.exp 2*Real.exp ((k:ℝ)+1)*(Real.exp (9+z))^(2*k) :=
+    _ ≤ Real.exp 2*Real.exp ((k:ℝ)+1)*(Real.exp (8+(z-1)))^(2*k) :=
       mul_le_mul (mul_le_mul_of_nonneg_right hs (Real.exp_pos _).le) hpow (by positivity) (by positivity)
-    _ = Real.exp ((2+((k:ℝ)+1))+(2*k:ℕ)*(9+z)) := by rw [← Real.exp_nat_mul,← Real.exp_add,← Real.exp_add]
+    _ = Real.exp ((2+((k:ℝ)+1))+(2*k:ℕ)*(8+(z-1))) := by rw [← Real.exp_nat_mul,← Real.exp_add,← Real.exp_add]
     _ ≤ Real.exp (y/4) := by
       apply Real.exp_le_exp.mpr
-      have hzv : (200*(k:ℝ))*z=y := by dsimp [z]; field_simp
+      have hzv : (80*(k:ℝ))*z=y := by dsimp [z]; field_simp
       push_cast
-      nlinarith only [hk',hy,hzv]
+      nlinarith only [hk',hy,hzv,mul_nonneg (sub_nonneg.mpr hk') (sub_nonneg.mpr hz1),hz1]
 end ResetSpan.Quadrature

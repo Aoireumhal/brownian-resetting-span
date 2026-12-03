@@ -43,12 +43,13 @@ private theorem ref_strict {L : ℝ} (hL : 0<L) (p : ℝ[X]) (hn : p≠0) (h : �
   refine ⟨z,?_,hz⟩
   exact (mul_pos (mul_pos (Real.exp_pos _) (pow_pos hz.1 _)) (lt_of_le_of_ne (h z hz) (Ne.symm he))).ne'
 
+set_option maxHeartbeats 1000000 in
 /-- Specialization to the physical signed sine moments, including the distant atom. -/
 theorem physical_gauss {k : ℕ} (hk : 0<k) {C τ p₀ b L : ℝ}
     (hc : 1.4≤C) (hc' : C≤1.6) (ht : 0<τ) (hp₀ : 0≤p₀) (hp₁ : p₀≤1)
-    (hL : 200*(k:ℝ)≤L) (hb : L≤b) (hτL : τ*L≤1/8) :
+    (hL : 80*(k:ℝ)≤L) (hb : L≤b) (hτL : τ*L≤4/25) :
     ∃ (s : Finset ℝ) (w : ℝ → ℝ), s.card=k ∧
-      (∀ z∈s, 1/(k:ℝ)≤z ∧ z<L ∧ 0<w z) ∧ (∑ z∈s,w z*Real.exp z)≤L^2/2 ∧
+      (∀ z∈s, 119/(73*(k:ℝ))≤z ∧ z<L ∧ 0<w z) ∧ (∑ z∈s,w z*Real.exp z)≤0.73*L^2/2 ∧
       ∀ f : ℝ[X], f.natDegree<2*k → moment (by linarith : 1≤C) ht p₀ b f=∑ z∈s,w z*f.eval z := by
   classical
   have hc1 : 1≤C := by linarith
@@ -60,11 +61,11 @@ theorem physical_gauss {k : ℕ} (hk : 0<k) {C τ p₀ b L : ℝ}
   have hI (f : ℝ[X]) : IntegrableOn (waveDensity C τ f) (Ioo 0 L) :=
     (wave_integrable hc1 ht f).mono_set Ioo_subset_Ioi_self
   have he (f : ℝ[X]) (hd : f.natDegree<2*k) :
-      |M f-(∫ x in Ioo 0 L,waveDensity C τ f x)| ≤ 0.01*absRef L f :=
+      |M f-(∫ x in Ioo 0 L,waveDensity C τ f x)| ≤ 0.001*absRef L f :=
     (moment_error hc1 ht hp₀ hp₁ hk hL hb f hd.le).trans
       (mul_le_mul_of_nonneg_left (norm_ref k f hnL) (by norm_num))
   have cmp (f : ℝ[X]) (hd : f.natDegree<2*k) (hf : ∀ x∈Ioo 0 L,0≤f.eval x) :
-      0.59*refInt L f≤M f ∧ M f≤0.73*refInt L f := by
+      0.599*refInt L f≤M f ∧ M f≤0.721*refInt L f := by
     have hE := he f hd
     rw [ref_abs_eq f hf,abs_le] at hE
     have hl := setIntegral_mono_on ((ref_int L f).const_mul 0.6) (hI f) measurableSet_Ioo (fun x hx => by
@@ -92,8 +93,8 @@ theorem physical_gauss {k : ℕ} (hk : 0<k) {C τ p₀ b L : ℝ}
     have hpos : 0≤refInt L f := by
       apply setIntegral_nonneg measurableSet_Ioo; intro x hx
       exact mul_nonneg (mul_nonneg (Real.exp_pos _).le (pow_nonneg hx.1.le _)) (hnon x hx)
-    have hbud := tail_budget (by linarith : 200≤L) hb
-    have htiny : (∫ x in Ioi L,4*Real.exp (-(1/2)*x))≤0.01 := by
+    have hbud := tail_budget (by linarith : 80≤L) hb
+    have htiny : (∫ x in Ioi L,4*Real.exp (-(1/2)*x))≤0.001 := by
       linarith [mul_nonneg (sq_nonneg b) (Real.exp_pos (-(3/4)*b)).le]
     have hN := norm_ref k f hnL
     rw [ref_abs_eq f hnon] at hN
@@ -105,9 +106,11 @@ theorem physical_gauss {k : ℕ} (hk : 0<k) {C τ p₀ b L : ℝ}
     constructor <;> linarith
   · intro f hd hf
     have herr := (abs_le.mp (he f hd)).2
-    have hh := setIntegral_mono_on ((hI f).add ((ref_int L f).norm.const_mul 0.01))
-      (continuous_id.integrableOn_Icc.mono_set Ioo_subset_Icc_self) measurableSet_Ioo (fun x hx => by
-        change waveDensity C τ f x + 0.01*‖gammaDensity 1 f x‖ ≤ x
+    have hcap : IntegrableOn (fun x : ℝ => 0.73*x) (Ioo 0 L) :=
+      (continuous_const.mul continuous_id).integrableOn_Icc.mono_set Ioo_subset_Icc_self
+    have hh := setIntegral_mono_on ((hI f).add ((ref_int L f).norm.const_mul 0.001))
+      hcap measurableSet_Ioo (fun x hx => by
+        change waveDensity C τ f x + 0.001*‖gammaDensity 1 f x‖ ≤ 0.73*x
         have hwe := hbounds x hx
         have hex := Real.exp_add (-x) x
         rw [neg_add_cancel,Real.exp_zero] at hex
@@ -115,14 +118,14 @@ theorem physical_gauss {k : ℕ} (hk : 0<k) {C τ p₀ b L : ℝ}
         simp only [waveDensity,gammaDensity,Real.norm_eq_abs,abs_mul,abs_of_pos (Real.exp_pos _),pow_one,abs_of_pos hx.1]
         rcases le_or_gt 0 (f.eval x) with hpos|hneg
         · rw [abs_of_nonneg hpos]
-          nlinarith only [heval,congrArg (fun u : ℝ => u*x) hex,
+          nlinarith only [hx.1.le,heval,congrArg (fun u : ℝ => u*x) hex,
             mul_le_mul_of_nonneg_right hwe.2 (mul_nonneg (Real.exp_pos (-x)).le hpos),
             mul_nonneg (mul_nonneg (Real.exp_pos (-x)).le hx.1.le) hpos]
         · rw [abs_of_neg hneg]
           nlinarith only [hx.1.le,mul_le_mul_of_nonpos_right hwe.1 (mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos (-x)).le hneg.le),
             mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (Real.exp_pos (-x)).le hx.1.le) hneg.le])
-    change (∫ x in Ioo 0 L, waveDensity C τ f x + 0.01*‖gammaDensity 1 f x‖) ≤ (∫ x in Ioo 0 L, x) at hh
-    rw [integral_add (hI f) ((ref_int L f).norm.const_mul 0.01),integral_const_mul,← integral_Ioc_eq_integral_Ioo (f := fun x : ℝ => x),
+    change (∫ x in Ioo 0 L, waveDensity C τ f x + 0.001*‖gammaDensity 1 f x‖) ≤ (∫ x in Ioo 0 L, 0.73*x) at hh
+    rw [integral_add (hI f) ((ref_int L f).norm.const_mul 0.001),integral_const_mul,integral_const_mul,← integral_Ioc_eq_integral_Ioo (f := fun x : ℝ => x),
       ← intervalIntegral.integral_of_le hLpos.le,integral_id] at hh
     unfold absRef at herr
     simp only [Real.norm_eq_abs,zero_pow (by decide : 2≠0),sub_zero] at hh
