@@ -33,6 +33,10 @@ For each fixed site count $`m`$, normalize the nearest site to 1 and take any fe
 
 Both limits give zero mass to the endpoints. Uniform sampling gives a beta distribution with parameters $`(1/2,3/2)`$, concentrated toward the origin. The physical reset density increases with distance. The joint theorem gives convergence of the corresponding expectations for every continuous test function. [Both laws for minimizing layouts](ResetSpan/MinimizingDistributions.lean) · [English supplement (PDF)](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX source](paper/asymptotics/brownian-span-asymptotics.tex)
 
+For the same minimizing layouts, the mean relative position tends to $`1/4`$ under equal sampling and to $`2/\pi\approx 0.63662`$ under actual resetting. The respective limiting variances are $`1/16`$ and $`4/\pi-12/\pi^2`$. The Lean proof also gives the limiting moments of every nonnegative integer order. [Moments of both layout laws](ResetSpan/LayoutMoments.lean)
+
+At a relative distance $`t\in[0,1]`$, the cumulative reset probability tends to $`1-\cos(\pi t/2)`$. Half the limiting reset probability therefore falls within two thirds of the farthest distance. [Threshold probabilities](ResetSpan/ResetThresholdLaw.lean)
+
 ## Lean-verified finite-span bounds
 
 For every $`m\ge2`$, the span satisfies

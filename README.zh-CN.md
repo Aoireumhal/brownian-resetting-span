@@ -33,6 +33,10 @@ D_m=\frac{16}{j_{1,1}^2}m^2+\frac{2^{10/3}\alpha_1}{j_{1,1}^2}m^{4/3}+O(m\log m)
 
 两个极限在端点的质量都为零。等权抽样得到参数为 $`(1/2,3/2)`$ 的 Beta 分布，越靠近原点，其密度越高。实际重置的极限密度随距离递增。Lean 定理对每个连续测试函数给出相应的积分极限。[两条分布的联合定理](ResetSpan/MinimizingDistributions.lean) · [英文附篇 PDF](paper/asymptotics/brownian-span-asymptotics.pdf) · [LaTeX 源文件](paper/asymptotics/brownian-span-asymptotics.tex)
 
+沿同一列极小化极限布局，等概率选一个位置，平均相对距离趋于 $`1/4`$。按实际重置概率抽样，平均相对距离趋于 $`2/\pi\approx 0.63662`$。两种抽样的方差分别趋于 $`1/16`$ 和 $`4/\pi-12/\pi^2`$。Lean 也给出了两个分布的所有非负整数阶极限矩。[两个分布的矩](ResetSpan/LayoutMoments.lean)
+
+对任意相对距离 $`t\in[0,1]`$，落在该距离以内的实际重置概率趋于 $`1-\cos(\pi t/2)`$。取 $`t=2/3`$，极限恰为 $`1/2`$。[各距离的累积概率](ResetSpan/ResetThresholdLaw.lean)
+
 ## Lean 已核验的有限点数界
 
 对每个 $`m\ge2`$，跨度满足

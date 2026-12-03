@@ -1,2 +1,3 @@
 import ResetSpan.AiryPhysicalSpan
-import ResetSpan.MinimizingDistributions
+import ResetSpan.LayoutMoments
+import ResetSpan.ResetThresholdLaw

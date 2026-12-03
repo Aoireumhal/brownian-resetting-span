@@ -96,3 +96,13 @@ import Asymptotic
 #print axioms ResetSpan.physical_reset_distribution
 #print axioms ResetSpan.weighted_site_average_tendsto
 #print axioms ResetSpan.minimizing_layout_distributions
+#print axioms ResetSpan.equal_site_moment_tendsto
+#print axioms ResetSpan.reset_location_moment_tendsto
+#print axioms ResetSpan.resetLocationMoment_zero
+#print axioms ResetSpan.resetLocationMoment_one
+#print axioms ResetSpan.resetLocationMoment_recurrence
+#print axioms ResetSpan.minimizing_layout_means
+#print axioms ResetSpan.minimizing_layout_variances
+#print axioms ResetSpan.resetSineMeasure_initial_mass
+#print axioms ResetSpan.physical_reset_threshold_law
+#print axioms ResetSpan.physical_reset_two_thirds
